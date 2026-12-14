@@ -3,28 +3,44 @@ name: Alertes HV
 on:
   schedule:
     - cron: "7 * * * *"   # toutes les heures, à la 7e minute
-  workflow_dispatch:      # bouton "Run workflow" pour tester à la main
+  workflow_dispatch:      # bouton "Run workflow" pour lancer à la main
+  push:
+    branches: [main]      # remet l'appli à jour dès qu'un fichier change
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bourse-hv
+  cancel-in-progress: false
 
 jobs:
-  alertes:
+  bourse:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Vérifier les prix et prévenir Discord
+      - name: Prix, traductions, alertes et résumé
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           DISCORD_ROLE_ID: ${{ secrets.DISCORD_ROLE_ID }}
           LIEN_APPLI: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python alertes.py
-      - name: Mémoriser les alertes déjà envoyées
+      - name: Mémoriser alertes et traductions
         run: |
           git config user.name "bourse-hv"
           git config user.email "bourse-hv@users.noreply.github.com"
-          git add etat_alertes.json
-          git diff --cached --quiet || (git commit -m "Mise à jour des alertes" && git push)
+          git add etat_alertes.json traductions.json
+          git diff --cached --quiet || (git commit -m "Mise à jour alertes et traductions" && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
