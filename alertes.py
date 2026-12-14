@@ -30,6 +30,8 @@ PAUSE_HEURES = 12           # pas de nouvelle alerte pour le même objet avant 1
 ALERTES_ARTISANAT_SEULEMENT = True   # les alertes ne concernent que les matériaux d'artisanat
 HEURE_RESUME = 20           # résumé quotidien sur Discord à 20 h (heure de Paris)
 TRADUCTIONS_PAR_HEURE = 400 # noms traduits via Wowhead à chaque passage
+BUTINS_PAR_HEURE = 150      # fiches « Butin de » lues sur Wowhead à chaque passage
+MONSTRES_MAX = 10           # nombre de monstres gardés par objet
 # --------------------------------------------------------
 
 API = "https://umbralmarket.com/api/forever/v1/"
@@ -148,6 +150,90 @@ def nom_fr(iid, nom_en, cache, dico):
     if isinstance(v, str) and (v != nom_en or nom_en not in dico):
         return v
     return dico.get(nom_en, nom_en)
+
+
+# ------------------------- butin (monstres) -------------------------
+import re
+ZONES = {1: "Dun Morogh", 3: "Terres ingrates", 4: "Terres foudroyées", 8: "Marais des Chagrins",
+         10: "Bois de la Pénombre", 11: "Les Paluns", 12: "Forêt d'Elwynn", 14: "Durotar",
+         15: "Marécage d'Âprefange", 16: "Azshara", 17: "Les Tarides", 28: "Maleterres de l'Ouest",
+         33: "Vallée de Strangleronce", 36: "Montagnes d'Alterac", 38: "Loch Modan", 40: "Marche de l'Ouest",
+         41: "Défilé de Deuillevent", 44: "Les Carmines", 45: "Hautes-terres d'Arathi", 46: "Steppes ardentes",
+         47: "Les Hinterlands", 51: "Gorge des Vents brûlants", 85: "Clairières de Tirisfal",
+         130: "Forêt des Pins-Argentés", 139: "Maleterres de l'Est", 141: "Teldrassil", 148: "Sombrivage",
+         215: "Mulgore", 267: "Contreforts de Hautebrande", 331: "Orneval", 357: "Féralas", 361: "Gangrebois",
+         400: "Mille pointes", 405: "Désolace", 406: "Les Serres-Rocheuses", 440: "Tanaris",
+         490: "Cratère d'Un'Goro", 493: "Reflet-de-Lune", 618: "Berceau-de-l'Hiver", 1377: "Silithus",
+         1497: "Fossoyeuse", 1519: "Hurlevent", 1537: "Forgefer", 1637: "Orgrimmar",
+         1638: "Les Pitons-du-Tonnerre", 1657: "Darnassus"}
+PAGES_ITEM = ["https://www.wowhead.com/forever/fr/item={id}", "https://www.wowhead.com/classic/fr/item={id}"]
+LISTES = {"dropped-by": "", "skinned-from": "dépeçage", "pickpocketed-from": "vol à la tire"}
+
+
+def lire_texte(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def extraire_butin(html):
+    """Lit les listes « Butin de » / « Dépecé sur » d'une page objet Wowhead."""
+    out = []
+    for m in re.finditer(r"new Listview\((\{.*?\})\);", html, re.S):
+        bloc = m.group(1)
+        lid = re.search(r"id:\s*['\"]([\w-]+)['\"]", bloc)
+        if not lid or lid.group(1) not in LISTES:
+            continue
+        d = re.search(r"data:\s*(\[.*\])\s*,?\s*\}\s*$", bloc, re.S) or re.search(r"data:\s*(\[.*?\])\s*[,}]", bloc, re.S)
+        if not d:
+            continue
+        try:
+            data = json.loads(d.group(1))
+        except Exception:
+            try:
+                data = json.loads(re.sub(r"([{,])\s*(\w+)\s*:", r'\1"\2":', d.group(1)))
+            except Exception:
+                continue
+        for e in data:
+            nom = e.get("name") or ""
+            if not nom:
+                continue
+            pct = e.get("percent")
+            if pct is None and e.get("outof"):
+                pct = 100 * (e.get("count") or 0) / e["outof"]
+            loc = e.get("location") or []
+            zone = ", ".join(ZONES.get(z, "") for z in loc[:2] if ZONES.get(z)) if isinstance(loc, list) else ""
+            niv = e.get("minlevel"), e.get("maxlevel")
+            niv = "" if not niv[0] else (str(niv[0]) if niv[0] == niv[1] or not niv[1] else f"{niv[0]}-{niv[1]}")
+            out.append([nom.lstrip("@"), niv, zone, round(pct, 1) if pct is not None else None, LISTES[lid.group(1)]])
+    out.sort(key=lambda x: -(x[3] or 0))
+    return out[:MONSTRES_MAX]
+
+
+def chercher_butins(ids, butin):
+    faits, vides, echecs = 0, 0, 0
+    for iid in ids[:BUTINS_PAR_HEURE]:
+        if faits >= 8 and echecs == faits:
+            print("Wowhead ne répond pas pour le butin, on réessaiera plus tard.")
+            break
+        res, ok = [], False
+        for url in PAGES_ITEM:
+            try:
+                html = lire_texte(url.format(id=iid))
+                ok = True
+                res = extraire_butin(html)
+                if res:
+                    break
+            except Exception:
+                continue
+        faits += 1
+        if not ok:
+            echecs += 1
+            continue
+        butin[str(iid)] = res or 0
+        vides += not res
+        time.sleep(0.5)
+    print(f"Butin : {faits} fiche(s) lue(s), {faits - vides - echecs} avec des monstres, {echecs} échec(s).")
 
 
 # ------------------------- données -------------------------
@@ -292,7 +378,18 @@ def main():
     manquants = sorted(i for i in vus if not isinstance(cache.get(str(i)), str)
                        and (not isinstance(cache.get(str(i)), dict) or maintenant - cache[str(i)]["echec"] > semaine))
     print(f"{traduire(manquants, cache)} nom(s) traduit(s), {max(0, len(manquants) - TRADUCTIONS_PAR_HEURE)} restant(s).")
+    # 2 bis) « Butin de » : d'abord les objets les plus vendus
+    butin = cache.setdefault("_butin", {})
+    popu = {}
+    for _, items, _h in brut.values():
+        F = items["fields"]
+        i, v = F.index("id"), F.index("sold_per_day") if "sold_per_day" in F else None
+        for r in items["rows"]:
+            popu[r[i]] = max(popu.get(r[i], 0), (r[v] or 0) if v is not None else 0)
+    a_lire = sorted((i for i in popu if str(i) not in butin), key=lambda i: -popu[i])
+    chercher_butins(a_lire, butin)
     ecrire(CACHE_FR, cache)
+    ecrire(f"{SITE}/data/butin.json", {k: v for k, v in butin.items() if v}, compact=True)
 
     # 3) données de l'appli + alertes
     index, total, par_hv = [], 0, {}

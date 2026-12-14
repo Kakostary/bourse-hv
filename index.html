@@ -76,6 +76,14 @@ header select{background:#0d0b07;border:1px solid #3a3020;border-radius:12px;pad
 .per button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:18px;border-top:2px dashed;vertical-align:middle;margin-right:5px}
+#butbtn{margin-top:10px;border:1px solid var(--gold);background:none;color:var(--gold);border-radius:10px;min-height:42px;padding:0 14px;font-weight:700;cursor:pointer}
+#butbtn[aria-expanded=true]{background:var(--gold);color:#1a1408}
+#butp{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.mob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mob:last-of-type{border-bottom:0}
+.mob b{overflow:hidden;text-overflow:ellipsis}.mob .pc{font-weight:700;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+.mob small{grid-column:1/-1;color:var(--mute);font-size:13px}
+#butp p{margin:8px 0;color:var(--mute);font-size:14px}#butp a{color:var(--gold);font-weight:600}
 </style>
 <section class="hero wrap" id="hero" aria-live="polite">
  <div class="hhead">
@@ -83,6 +91,8 @@ header select{background:#0d0b07;border:1px solid #3a3020;border-radius:12px;pad
    <button class="pin" id="hpin" aria-pressed="false" aria-label="Épingler en favori"></button></div>
   <div style="text-align:right"><div class="big" id="hprice"></div><div class="chg" id="hchg"></div><div class="vol" id="hvol"></div></div>
  </div>
+ <button id="butbtn" aria-expanded="false" aria-controls="butp">Butin de… (monstres)</button>
+ <div id="butp" hidden></div>
  <svg id="chart" role="img" aria-label="Courbe du prix"></svg>
  <div class="per" id="per" role="group" aria-label="Période">
   <button data-p="24h" aria-pressed="false">24 h</button>
@@ -188,7 +198,7 @@ const PROFS={mining:'Minage',alchemy:'Alchimie',blacksmithing:'Forge',tailoring:
 const ORDRE=['Artisanat','Consommables','Recettes','Armes','Armures','Gemmes','Réactifs','Sacs','Projectiles','Carquois','Clés','Quête','Divers'];
 
 let S={view:'marche',faction:store.get('f','alliance'),set:store.get('set',null),cat:'Artisanat',sub:'',q:'',tri:'pop',per:'7d',page:1,
- prof:'mining',sel:null,demo:false,idx:null,items:[],byKey:{},byId:{},recs:[],fav:store.get('fav',[]),open:{}};
+ prof:'mining',sel:null,butin:null,butOpen:false,demo:false,idx:null,items:[],byKey:{},byId:{},recs:[],fav:store.get('fav',[]),open:{}};
 
 function money(cu){
  if(cu==null||isNaN(cu))return '?';
@@ -218,6 +228,7 @@ function prepare(d){
 async function load(){
  $('upd').textContent='Chargement des prix…';
  if(!S.demo){try{
+  S.butin=null;
   if(!S.idx)S.idx=await getJSON('data/index.json');
   const sets=[...new Set(S.idx.hv.map(h=>h.set))];if(!sets.includes(S.set))S.set=sets[0];
   $('set').hidden=sets.length<2;$('set').innerHTML=sets.map(s=>{const h=S.idx.hv.find(x=>x.set===s);return `<option value="${esc(s)}"${s===S.set?' selected':''}>Serveurs ${esc({PvE:'JcE',PvP:'JcJ',Roleplay:'JdR','Roleplay PvP':'JdR JcJ'}[h.label]||h.label)}</option>`}).join('');
@@ -252,6 +263,7 @@ function demo(){
  S.recs=[{p:'mining',prod:12359,qty:1,reag:[[10620,1]]},{p:'mining',prod:3575,qty:1,reag:[[2772,1]]},{p:'mining',prod:3860,qty:1,reag:[[3858,1]]},{p:'mining',prod:6037,qty:1,reag:[[7911,1]]},
   {p:'alchemy',prod:3928,qty:1,reag:[[8838,1],[3356,1],[8925,1]]},{p:'alchemy',prod:12360,qty:1,reag:[[12359,1],[3356,1]]},{p:'alchemy',prod:13452,qty:1,reag:[[8838,2],[8925,1]]},{p:'alchemy',prod:13510,qty:1,reag:[[13468,1],[8838,30],[8925,1]]},
   {p:'tailoring',prod:14048,qty:1,reag:[[14047,4]]},{p:'tailoring',prod:14046,qty:1,reag:[[14048,5],[8170,2]]},{p:'first-aid',prod:14530,qty:1,reag:[[14047,2]]}];
+ S.demoButin={10620:[['Élémentaire de terre (exemple)','52-54','Gorge des Vents brûlants',4.2,''],['Golem de pierre (exemple)','55','Steppes ardentes',2.8,'']],14047:[['Gardien Tombe-Hiver (exemple)','57-58',"Berceau-de-l'Hiver",26,''],['Chaman Tombe-Hiver (exemple)','55-56',"Berceau-de-l'Hiver, Gangrebois",9,''],['Bandit des Défias (exemple)','52','Vallée de Strangleronce',7.5,'']],8170:[['Ours de rivage (exemple)','50-52','Azshara',50,'dépeçage']]};
  S.house=0;S.taxe=S.faction==='neutral'?.15:.05;S.maj=Date.now()/1000;
 }
 async function history(o){
@@ -259,6 +271,18 @@ async function history(o){
  const r=await getJSON(`${API}history/${o.id}?region=${REGION}&house=${S.house}&period=${S.per}${o.bkey?'&bkey='+encodeURIComponent(o.bkey):''}`);
  const F=r.fields,t=F.indexOf('ts'),m=F.indexOf('med'),k=F.indexOf('mkt');
  return r.points.map(x=>[x[t],x[m]||x[k]]).filter(x=>x[1]>0);
+}
+
+// ---------- butin ----------
+async function renderButin(){
+ const p=$('butp'),o=S.sel;$('butbtn').setAttribute('aria-expanded',S.butOpen);p.hidden=!S.butOpen;if(!S.butOpen||!o)return;
+ if(!S.butin){p.innerHTML='<p>Chargement…</p>';try{S.butin=S.demo?S.demoButin:await getJSON('data/butin.json')}catch(e){S.butin={}}}
+ if(S.sel!==o)return;
+ const L=S.butin[o.id],wh=`https://www.wowhead.com/forever/fr/item=${o.id}`;
+ p.innerHTML=(L&&L.length?L.map(([nom,niv,zone,pc,mode])=>`<div class="mob"><b>${esc(nom)}</b><span class="pc">${pc==null?'?':String(pc).replace('.',',')+' %'}</span>
+   <small>${[niv?'Niveau '+esc(niv):'',zone?esc(zone):'Zone inconnue',mode?esc(mode):''].filter(Boolean).join(' · ')}</small></div>`).join('')
+  :'<p>Aucun monstre connu pour cet objet pour l’instant (fiches lues petit à petit, ou objet qui ne se drope pas).</p>')
+  +`<p><a href="${wh}" target="_blank" rel="noopener">Tout voir sur Wowhead</a></p>`;
 }
 
 // ---------- favoris ----------
@@ -310,7 +334,7 @@ async function renderHero(){
  $('hchg').className='chg '+(o.chg24>=0?'up':'down');$('hchg').textContent=pct(o.chg24)+' sur 24 h';
  $('hvol').textContent=ventes(o.ventes);
  $('halert').innerHTML=ratio(o)>=ALERT?`<span class="alert">+${Math.round((ratio(o)-1)*100)} % vs moyenne 7 j</span>`:'';
- renderHeroPin();
+ renderHeroPin();renderButin();
  try{S.pts=await history(o)}catch(e){S.pts=[]}
  draw();
 }
@@ -382,6 +406,7 @@ $('rows').addEventListener('click',e=>{const p=e.target.closest('[data-pin]');if
  const r=e.target.closest('.row');if(r){select(S.byKey[r.dataset.key]);window.scrollTo({top:0,behavior:'smooth'})}});
 $('rows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row'))select(S.byKey[e.target.dataset.key])});
 $('hpin').addEventListener('click',()=>S.sel&&toggleFav(S.sel.key));
+$('butbtn').addEventListener('click',()=>{S.butOpen=!S.butOpen;renderButin()});
 $('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.per=b.dataset.p;for(const x of $('per').children)x.setAttribute('aria-pressed',x===b);renderHero()});
 $('favbtn').addEventListener('click',()=>{const h=!$('favp').hidden;$('favp').hidden=h;$('favbtn').setAttribute('aria-expanded',!h)});
 $('favl').addEventListener('click',e=>{const b=e.target.closest('.fv');if(b)goto(b.dataset.key)});
