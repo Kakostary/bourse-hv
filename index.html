@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bourse de l'HV</title>
-<meta name="claude:search" content="Suivi des prix de l'hôtel des ventes de World of Warcraft: Forever, façon bourse crypto. On choisit un minerai ou un matériau d'artisanat et on voit sa courbe de prix heure par heure, sa variation sur 24 h et s'il dépasse le seuil d'alerte. Interface sombre et dorée pensée pour le téléphone, avec un bouton entre l'hôtel des ventes Alliance et l'hôtel des ventes neutre.">
+<meta name="claude:search" content="Suivi des prix de l'hôtel des ventes de World of Warcraft: Forever, façon bourse crypto, entièrement en français. On parcourt tous les objets par catégorie, on voit leur courbe de prix, leurs ventes par jour, on épingle ses favoris et un calculateur d'artisanat montre le bénéfice de chaque recette. Interface sombre et dorée pensée pour le téléphone.">
 <meta name="theme-color" content="#14110c">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
@@ -20,8 +20,11 @@ h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 button,input,select{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,.row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.g{color:var(--gold)}.s{color:#b9b9c0}.c{color:#c58a52}
-.up{color:var(--up)}.down{color:var(--down)}
+.g{color:var(--gold)}.s{color:#b9b9c0}.c{color:#c58a52}.up{color:var(--up)}.down{color:var(--down)}
+.ic{width:40px;height:40px;border-radius:8px;border:2px solid #4a3d26;background:#0d0b07;flex:none;object-fit:cover}
+.pin{flex:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--mute);display:grid;place-items:center;border-radius:10px}
+.pin svg{width:22px;height:22px}.pin[aria-pressed=true]{color:var(--gold)}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -29,51 +32,59 @@ button:focus-visible,input:focus-visible,select:focus-visible,.row:focus-visible
 
 <style>
 header{background:linear-gradient(180deg,#2a2114,#14110c);color:#f2ead8;padding:14px 0 12px}
-header .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 header h1{font-size:clamp(24px,6vw,34px);color:#f0b232}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .seg{display:flex;background:#0d0b07;border:1px solid #3a3020;border-radius:12px;padding:3px}
-.seg button{border:0;background:none;padding:9px 14px;min-height:40px;border-radius:9px;cursor:pointer;color:#cbbd9c;font-weight:600}
+.seg button{border:0;background:none;padding:8px 14px;min-height:40px;border-radius:9px;cursor:pointer;color:#cbbd9c;font-weight:600}
 .seg button[aria-pressed=true]{background:#f0b232;color:#1a1408}
-select{background:#0d0b07;border:1px solid #3a3020;border-radius:12px;padding:8px 12px;min-height:46px;color:#f2ead8;font-size:16px}
+header select{background:#0d0b07;border:1px solid #3a3020;border-radius:12px;padding:8px 12px;min-height:46px;color:#f2ead8;font-size:16px}
 .upd{font-size:13px;color:#a8997c;margin-top:8px}
 </style>
 <header>
  <div class="wrap">
-  <div class="top"><h1>Bourse de l'HV</h1></div>
+  <h1>Bourse de l'HV</h1>
   <div class="ctl">
-   <div class="seg" role="group" aria-label="Hôtel des ventes">
-    <button id="fa" aria-pressed="true" data-f="alliance">Alliance</button>
-    <button id="fn" aria-pressed="false" data-f="neutral">Neutre</button>
+   <div class="seg" id="vue" role="group" aria-label="Vue">
+    <button data-v="marche" aria-pressed="true">Marché</button>
+    <button data-v="craft" aria-pressed="false">Artisanat</button>
    </div>
-   <select id="set" aria-label="Type de serveur"><option>Chargement…</option></select>
+   <div class="seg" id="hv" role="group" aria-label="Hôtel des ventes">
+    <button data-f="alliance" aria-pressed="true">Alliance</button>
+    <button data-f="neutral" aria-pressed="false">Neutre</button>
+   </div>
+   <select id="set" aria-label="Type de serveur" hidden></select>
   </div>
   <div class="upd" id="upd">Chargement des prix…</div>
  </div>
 </header>
 
+<main id="marche">
 <style>
 .hero{padding:16px 0 8px}
 .hhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.nmw{display:flex;align-items:center;gap:12px}
+.hic{width:56px;height:56px;border-radius:10px;border:2px solid #f0b232;background:#0d0b07;flex:none;object-fit:cover}
 .hhead h2{font-size:clamp(22px,5vw,32px)}
 .cat{font-size:13px;color:var(--mute)}
 .big{font-size:clamp(26px,7vw,40px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.chg{font-weight:700;font-size:17px}
+.chg{font-weight:700;font-size:16px}
+.vol{font-size:14px;color:var(--mute)}
 .alert{display:inline-block;margin-top:6px;background:var(--gold);color:#1a1408;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px}
-#chart{width:100%;height:clamp(220px,38vh,340px);display:block;margin-top:10px;touch-action:pan-y}
+#chart{width:100%;height:clamp(200px,34vh,320px);display:block;margin-top:10px;touch-action:pan-y}
 .per{display:flex;gap:6px;margin-top:6px}
 .per button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;cursor:pointer;font-weight:600}
 .per button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:18px;border-top:2px dashed;vertical-align:middle;margin-right:5px}
 </style>
-<section class="hero wrap" aria-live="polite">
+<section class="hero wrap" id="hero" aria-live="polite">
  <div class="hhead">
-  <div class="nmw"><img class="hic" id="hic" alt=""><div><div class="cat" id="hcat"></div><h2 id="hname">…</h2><span id="halert"></span></div></div>
-  <div style="text-align:right"><div class="big" id="hprice"></div><div class="chg" id="hchg"></div></div>
+  <div class="nmw"><img class="hic" id="hic" alt=""><div><div class="cat" id="hcat"></div><h2 id="hname">…</h2><span id="halert"></span></div>
+   <button class="pin" id="hpin" aria-pressed="false" aria-label="Épingler en favori"></button></div>
+  <div style="text-align:right"><div class="big" id="hprice"></div><div class="chg" id="hchg"></div><div class="vol" id="hvol"></div></div>
  </div>
  <svg id="chart" role="img" aria-label="Courbe du prix"></svg>
- <div class="per" role="group" aria-label="Période">
+ <div class="per" id="per" role="group" aria-label="Période">
   <button data-p="24h" aria-pressed="false">24 h</button>
   <button data-p="7d" aria-pressed="true">7 jours</button>
   <button data-p="30d" aria-pressed="false">30 jours</button>
@@ -84,220 +95,306 @@ select{background:#0d0b07;border:1px solid #3a3020;border-radius:12px;padding:8p
 <style>
 .list{padding:14px 0 30px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1408}
-#q{width:100%;margin:8px 0 10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px;min-height:46px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 70px auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+#sub button{min-height:36px;font-size:13px;padding:5px 12px}
+.tools{display:flex;gap:8px;margin:8px 0 6px}
+#q{flex:1;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px;min-height:46px}
+#tri{border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px;min-height:46px;font-size:15px;max-width:42%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px auto 44px;gap:8px;align-items:center;padding:10px 0 10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
 .row[aria-current=true]{background:color-mix(in srgb,var(--gold) 10%,transparent)}
-.nm{font-weight:600;display:flex;align-items:center}.nm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tag{flex:none}
-.sub{font-size:13px;color:var(--mute)}
-.px{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+.nm{font-weight:600;display:flex;align-items:center}.nm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{flex:none;background:var(--gold);color:#1a1408;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700;margin-left:6px}
+.sub{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.px{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;white-space:nowrap}
 .px small{display:block;font-size:13px;font-weight:700}
-.spark{width:70px;height:32px}
-.ic{width:40px;height:40px;border-radius:8px;border:2px solid #4a3d26;background:#0d0b07;flex:none;object-fit:cover}
-.nmw{display:flex;align-items:center;gap:10px}
-.hic{width:56px;height:56px;border-radius:10px;border:2px solid #f0b232;background:#0d0b07;flex:none;object-fit:cover}
-.tag{background:var(--gold);color:#1a1408;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700;margin-left:6px}
+.spark{width:64px;height:30px}
+.more{display:block;width:100%;margin-top:12px;min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font-weight:600}
 .empty{padding:20px 4px;color:var(--mute)}
 </style>
 <section class="list wrap">
- <div class="chips" id="chips" role="group" aria-label="Catégorie"></div>
- <input id="q" type="search" placeholder="Rechercher un objet (ex. minerai de fer)" aria-label="Rechercher">
+ <div class="chips" id="cats" role="group" aria-label="Catégorie"></div>
+ <div class="chips" id="sub" role="group" aria-label="Sous-catégorie"></div>
+ <div class="tools">
+  <input id="q" type="search" placeholder="Rechercher (ex. minerai de fer)" aria-label="Rechercher">
+  <select id="tri" aria-label="Trier par">
+   <option value="pop">Plus vendus</option><option value="hausse">Plus fortes hausses</option>
+   <option value="prix">Plus chers</option><option value="nom">Nom</option>
+  </select>
+ </div>
  <div id="rows"></div>
+ <button class="more" id="more" hidden>Voir plus</button>
 </section>
+</main>
+
+<main id="craft" hidden>
+<style>
+.cintro{padding:16px 0 4px}
+.cintro h2{font-size:clamp(22px,5vw,30px)}
+.cintro p{color:var(--mute);margin:6px 0 10px;font-size:15px}
+.opt{display:flex;align-items:center;gap:8px;font-size:15px;margin:8px 0;min-height:44px}
+.opt input{width:22px;height:22px;accent-color:#f0b232}
+.rc{border-bottom:1px solid var(--line);padding:12px 4px}
+.rch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer}
+.rcn{display:flex;align-items:center;gap:10px}
+.rcn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.pf{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.rd{margin:10px 0 2px 50px;font-size:14px;display:grid;gap:4px}
+.rd div{display:flex;justify-content:space-between;gap:10px}
+.rd .t{border-top:1px solid var(--line);padding-top:4px;font-weight:700}
+.rd a{color:var(--gold);font-weight:600}
+</style>
+<section class="wrap cintro">
+ <h2>Calculateur d'artisanat</h2>
+ <p>Coût des composants achetés à l'HV, comparé au prix de vente de l'objet fabriqué, taxe de l'hôtel des ventes déduite.</p>
+ <div class="chips" id="profs" role="group" aria-label="Métier"></div>
+ <label class="opt"><input type="checkbox" id="rentable" checked> Seulement les recettes rentables</label>
+ <div id="recs"></div>
+</section>
+</main>
 
 <style>
-footer{border-top:1px solid var(--line);padding:18px 0 34px;font-size:13px;color:var(--mute)}
+#favbtn{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:6px;background:#f0b232;color:#1a1408;border:0;border-radius:99px;padding:0 16px 0 12px;min-height:50px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px #0008}
+#favbtn svg{width:22px;height:22px}
+#favp{position:fixed;left:16px;bottom:76px;z-index:5;width:min(340px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px #000a;padding:6px}
+#favp h3{margin:6px 8px;font-size:15px}
+.fv{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px;border-radius:10px;cursor:pointer;text-align:left}
+.fv:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.fv .ic{width:34px;height:34px}
+.fv span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fv em{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:18px 0 90px;font-size:13px;color:var(--mute)}
 footer a{color:var(--gold);font-weight:600}
-#demo{display:none;background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;color:var(--ink)}
+#demo{background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;color:var(--ink)}
 </style>
+<button id="favbtn" aria-expanded="false" aria-controls="favp"><span id="favico"></span>Favoris <span id="favn">0</span></button>
+<div id="favp" hidden><h3>Mes favoris</h3><div id="favl"></div></div>
 <footer>
  <div class="wrap">
-  <div id="demo">Aperçu avec des données d'exemple : les vrais prix s'affichent une fois l'appli en ligne sur ton site.</div>
-  <p><a href="https://umbralmarket.com/forever">Data by Umbral Market</a> · Prix relevés environ une fois par heure. Un objet est en alerte quand son prix médian dépasse 2,5× sa moyenne des 7 derniers jours.</p>
+  <div id="demo" hidden>Aperçu avec des données d'exemple : les vrais prix s'affichent sur ton site en ligne.</div>
+  <p><a href="https://umbralmarket.com/forever">Data by Umbral Market</a> · Prix relevés environ une fois par heure. Une alerte se déclenche quand un prix dépasse 2,5× sa moyenne des 7 derniers jours.</p>
  </div>
 </footer>
 
 <script>
 {
-const API='https://umbralmarket.com/api/forever/v1/';
-let FR={};
-const fr=n=>FR[n]||n;
-const LBL={PvE:'JcE',PvP:'JcJ',Roleplay:'JdR','Roleplay PvP':'JdR JcJ'};
-const REGION='eu', ALERT=2.5;
-const CATS={5:'Tissus',6:'Cuirs',7:'Minerais & métaux',8:'Viandes',9:'Herbes',10:'Élémentaire',11:'Divers',12:'Enchantement',4:'Gemmes',1:'Pièces',2:'Explosifs',3:'Appareils'};
+const API='https://umbralmarket.com/api/forever/v1/',REGION='eu',ALERT=2.5,PAGE=60;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 3l6 6-2 1-3 3 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 3-3z"/></svg>';
+const PROFS={mining:'Minage',alchemy:'Alchimie',blacksmithing:'Forge',tailoring:'Couture',leatherworking:'Travail du cuir',engineering:'Ingénierie',cooking:'Cuisine','first-aid':'Secourisme',enchanting:'Enchantement'};
+const ORDRE=['Artisanat','Consommables','Recettes','Armes','Armures','Gemmes','Réactifs','Sacs','Projectiles','Carquois','Clés','Quête','Divers'];
 
-let S={faction:store.get('f','alliance'),set:store.get('set',''),cat:'all',q:'',sel:null,per:'7d',demo:false,houses:null,items:[],hist:{}};
+let S={view:'marche',faction:store.get('f','alliance'),set:store.get('set',null),cat:'Artisanat',sub:'',q:'',tri:'pop',per:'7d',page:1,
+ prof:'mining',sel:null,demo:false,idx:null,items:[],byKey:{},byId:{},recs:[],fav:store.get('fav',[]),open:{}};
 
 function money(cu){
- if(cu==null||isNaN(cu))return '–';
- cu=Math.round(cu);const g=Math.floor(cu/1e4),s=Math.floor(cu/100)%100,c=cu%100;
- let o='';if(g)o+=g.toLocaleString('fr-FR')+'<span class="g">po</span> ';
- if(g||s)o+=s+'<span class="s">pa</span> ';
- if(!g)o+=c+'<span class="c">pc</span>';
- return o.trim();
+ if(cu==null||isNaN(cu))return '?';
+ cu=Math.round(cu);const neg=cu<0;cu=Math.abs(cu);const g=Math.floor(cu/1e4),s=Math.floor(cu/100)%100,c=cu%100;
+ let o='';if(g)o+=g.toLocaleString('fr-FR')+'<span class="g">po</span> ';if(g||s)o+=s+'<span class="s">pa</span> ';if(!g)o+=c+'<span class="c">pc</span>';
+ return (neg?'−':'')+o.trim();
 }
-const pct=v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+' %';
-function catOf(cls,sub){
- if(typeof sub==='number'||/^\d+$/.test(sub))return CATS[+sub]||'Divers';
- const t=String(sub||'').toLowerCase();
- if(/metal|stone|ore/.test(t))return CATS[7];if(/cloth/.test(t))return CATS[5];if(/leather/.test(t))return CATS[6];
- if(/herb/.test(t))return CATS[9];if(/element/.test(t))return CATS[10];if(/meat|cooking/.test(t))return CATS[8];
- if(/enchant/.test(t))return CATS[12];if(/gem|jewel/.test(t))return CATS[4];if(/part/.test(t))return CATS[1];
- if(/explos/.test(t))return CATS[2];if(/device/.test(t))return CATS[3];return 'Divers';
+const plain=cu=>money(cu).replace(/<[^>]+>/g,'');
+const pct=v=>(v>0?'+':'')+(+v).toFixed(1).replace('.',',')+' %';
+const ratio=o=>o.moy7?o.prix/o.moy7:0;
+const ventes=v=>v>=1?`≈ ${Math.round(v).toLocaleString('fr-FR')} ventes/jour`:v>0?'moins d’1 vente/jour':'ventes inconnues';
+
+// ---------- icônes ----------
+const ICO={'Minerais & métaux':'<path d="M7 25l4-11 9-4 7 7-2 10-11 2z" fill="#6b6f78"/><circle cx="15" cy="20" r="1.8" fill="#f0b232"/>','Herbes':'<path d="M16 27V14" stroke="#3f7d3a" stroke-width="2"/><path d="M16 17c-6 0-9-4-9-8 5 0 9 3 9 8zM16 15c5-1 8-5 8-9-5 1-8 4-8 9z" fill="#5fb35a"/>','Potions':'<path d="M13 6h6v6l5 9a3 3 0 0 1-3 5H11a3 3 0 0 1-3-5l5-9z" fill="#d04040"/>'};
+const icoSvg=k=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1a160f"/>${ICO[k]||'<circle cx="16" cy="16" r="7" fill="#a8997c"/>'}</svg>`);
+const icoUrl=o=>o.icon?`https://wow.zamimg.com/images/wow/icons/large/${encodeURIComponent(String(o.icon).toLowerCase())}.jpg`:icoSvg(o.sub);
+const img=(o,cls='ic')=>`<img class="${cls}" loading="lazy" alt="" data-k="${esc(o.sub)}" src="${esc(icoUrl(o))}">`;
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.k!==undefined&&!t.dataset.f){t.dataset.f=1;t.src=icoSvg(t.dataset.k)}},true);
+
+// ---------- chargement ----------
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+function prepare(d){
+ const F=d.champs;S.house=d.house;S.taxe=d.taxe;S.maj=d.maj;
+ S.items=d.objets.map(r=>{const o={};F.forEach((k,i)=>o[k]=r[i]);o.key=o.id+'|'+o.bkey;return o});
+ S.byKey={};S.byId={};for(const o of S.items){S.byKey[o.key]=o;const b=S.byId[o.id];if(!b||o.prix<b.prix)S.byId[o.id]=o}
 }
-const ICO={
- 'Minerais & métaux':'<path d="M7 25l4-11 9-4 7 7-2 10-11 2z" fill="#6b6f78"/><path d="M11 14l9-4 7 7-8 1z" fill="#9aa0ab"/><circle cx="15" cy="20" r="1.8" fill="#f0b232"/><circle cx="21" cy="23" r="1.4" fill="#f0b232"/><circle cx="19" cy="16" r="1.2" fill="#e6e6e6"/>',
- 'Tissus':'<rect x="7" y="9" width="18" height="15" rx="3" fill="#c9b48a"/><path d="M7 13h18M7 17h18M7 21h18" stroke="#8c7550" stroke-width="1.3"/><circle cx="25" cy="16.5" r="4" fill="#e3d3ad" stroke="#8c7550"/>',
- 'Cuirs':'<path d="M9 8c3 2 11 2 14 0l2 5-2 4 2 6-3 3c-3-2-9-2-12 0l-3-3 2-6-2-4z" fill="#9a5b2e"/><path d="M12 12c3 1 6 1 8 0M12 21c3-1 6-1 8 0" stroke="#5e3416" stroke-width="1.3" fill="none"/>',
- 'Herbes':'<path d="M16 27V14" stroke="#3f7d3a" stroke-width="2"/><path d="M16 17c-6 0-9-4-9-8 5 0 9 3 9 8zM16 15c5-1 8-5 8-9-5 1-8 4-8 9z" fill="#5fb35a"/><circle cx="16" cy="11" r="2.5" fill="#f3d36b"/>',
- 'Élémentaire':'<path d="M16 5c2 5 8 8 8 14a8 8 0 0 1-16 0c0-4 3-6 4-9 1 3 2 4 3 4 1-3 0-6 1-9z" fill="#ff7a2f"/><path d="M16 16c1 2 4 3 4 6a4 4 0 0 1-8 0c0-2 2-3 2-5 1 1 1 1 2-1z" fill="#ffd25a"/>',
- 'Enchantement':'<path d="M16 5l2.5 8.5L27 16l-8.5 2.5L16 27l-2.5-8.5L5 16l8.5-2.5z" fill="#b28cff"/><circle cx="16" cy="16" r="3" fill="#efe6ff"/>',
- 'Gemmes':'<path d="M9 12l4-5h6l4 5-7 13z" fill="#3fc6d8"/><path d="M9 12h14M13 7l3 5 3-5M16 12v13" stroke="#1d7f8c" stroke-width="1" fill="none"/>'
-};
-const icoSvg=cat=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1a160f"/>${ICO[cat]||'<circle cx="16" cy="16" r="8" fill="#a8997c"/>'}</svg>`);
-const icoUrl=o=>!o.icon?icoSvg(o.cat):/^https?:/.test(o.icon)?o.icon:`https://wow.zamimg.com/images/wow/icons/large/${String(o.icon).toLowerCase().replace(/\.(jpg|png|blp)$/,'')}.jpg`;
-document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.cat!==undefined&&!t.dataset.f){t.dataset.f=1;t.src=icoSvg(t.dataset.cat)}},true);
-const isTrade=cls=>cls==7||/trade|artisan/i.test(String(cls));
-
-async function j(path){const r=await fetch(API+path);if(!r.ok)throw new Error(r.status);return r.json()}
-
-async function loadLive(){
- if(!S.houses){
-  const h=await j('houses?region='+REGION);
-  S.houses=h.sets.filter(x=>!x.empty);
-  if(!S.houses.find(x=>x.set===S.set))S.set=h.default_set||S.houses[0].set;
-  S.updated=h.updated;
- }
- const set=S.houses.find(x=>x.set===S.set);const house=set.houses[S.faction];
- const [it,hi]=await Promise.all([j(`items?region=${REGION}&set=${S.set}&faction=${S.faction}`),j(`history?region=${REGION}&house=${house}`)]);
- const F=it.fields,ix=k=>F.indexOf(k);
- S.house=house;
- S.items=it.rows.filter(r=>isTrade(r[ix('cls')])).map(r=>({id:r[ix('id')],name:fr(r[ix('name')]),en:r[ix('name')],cat:catOf(r[ix('cls')],r[ix('sub')]),
-  icon:ix('icon')>=0?r[ix('icon')]:null,price:r[ix('med')]??r[ix('mkt')]??r[ix('minp')],chg:r[ix('chg24')],qty:r[ix('qty')],url:'https://umbralmarket.com/forever/item/'+r[ix('id')]}));
- const mi=hi.fields.indexOf('med');
- for(const o of S.items){
-  const d=(hi.items[o.id]||[]).filter(Boolean).map(x=>x[mi]).filter(v=>v>0);
-  const last7=d.slice(-7);o.avg7=last7.length?last7.reduce((a,b)=>a+b,0)/last7.length:null;o.spark=d.slice(-14);
- }
+async function load(){
+ $('upd').textContent='Chargement des prix…';
+ if(!S.demo){try{
+  if(!S.idx)S.idx=await getJSON('data/index.json');
+  const sets=[...new Set(S.idx.hv.map(h=>h.set))];if(!sets.includes(S.set))S.set=sets[0];
+  $('set').hidden=sets.length<2;$('set').innerHTML=sets.map(s=>{const h=S.idx.hv.find(x=>x.set===s);return `<option value="${esc(s)}"${s===S.set?' selected':''}>Serveurs ${esc({PvE:'JcE',PvP:'JcJ',Roleplay:'JdR','Roleplay PvP':'JdR JcJ'}[h.label]||h.label)}</option>`}).join('');
+  prepare(await getJSON(`data/${S.set}-${S.faction}.json`));
+  if(!S.recs.length)S.recs=await getJSON('data/recettes.json').catch(()=>[]);
+ }catch(e){S.demo=true;$('demo').hidden=false}}
+ if(S.demo)demo();
+ const t=new Date((S.maj||Date.now()/1000)*1000);
+ $('upd').textContent=(S.demo?'Données d’exemple · ':'')+`${S.faction==='neutral'?'HV neutre':'Alliance'} · ${S.items.length.toLocaleString('fr-FR')} objets · mis à jour à ${t.getHours()}h${String(t.getMinutes()).padStart(2,'0')}`;
+ const keep=S.sel&&S.byKey[S.sel.key];
+ const al=S.items.filter(o=>o.cat==='Artisanat'&&ratio(o)>=ALERT).sort((a,b)=>ratio(b)-ratio(a));
+ S.sel=keep||al[0]||S.items.filter(o=>o.cat==='Artisanat').sort((a,b)=>b.ventes-a.ventes)[0]||S.items[0];
+ renderAll();
 }
 
 // ---------- données d'exemple ----------
-function demoData(){
- const base=[['Copper Ore',7,90],['Tin Ore',7,260],['Iron Ore',7,700],['Mithril Ore',7,1150],['Thorium Ore',7,1900],['Gold Ore',7,1400],['Silver Ore',7,520],['Truesilver Ore',7,2600],['Dark Iron Ore',7,3800],['Copper Bar',7,140],['Iron Bar',7,820],['Mithril Bar',7,1350],['Thorium Bar',7,2300],['Arcanite Bar',7,128000],['Coal',7,180],
-  ['Linen Cloth',5,45],['Wool Cloth',5,160],['Silk Cloth',5,320],['Mageweave Cloth',5,410],['Runecloth',5,780],['Felcloth',5,9500],
-  ['Light Leather',6,55],['Medium Leather',6,140],['Heavy Leather',6,310],['Thick Leather',6,460],['Rugged Leather',6,820],
-  ['Peacebloom',9,30],['Silverleaf',9,40],['Mageroyal',9,140],['Kingsblood',9,420],['Goldthorn',9,560],['Sungrass',9,1350],['Black Lotus',9,385000],
-  ['Elemental Earth',10,1200],['Elemental Fire',10,2700],['Essence of Water',10,18000],['Essence of Air',10,32000],
-  ['Strange Dust',12,320],['Greater Eternal Essence',12,46000],['Small Radiant Shard',12,7400]];
- let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const now=Math.floor(Date.now()/36e5)*3600;
- S.items=base.map(([name,sub,p],i)=>{
-  const pts=[];let v=p;
-  for(let h=30*24;h>=0;h--){v*=1+(rnd()-.5)*.05;v+= (p-v)*.03;pts.push([now-h*3600,Math.round(v)])}
-  if(name==='Thorium Ore'||name==='Black Lotus'){const k=name==='Black Lotus'?2.7:2.8;for(let h=1;h<=10;h++){const t=pts.length-11+h;pts[t][1]=Math.round(pts[t][1]*(1+(k-1)*h/10))}}
+function demo(){
+ const base=[['Minerai de thorium','Thorium Ore','Artisanat','Minerais & métaux',1900,10620,'inv_ore_thorium_02',140],['Minerai de fer','Iron Ore','Artisanat','Minerais & métaux',700,2772,'',95],['Minerai de mithril','Mithril Ore','Artisanat','Minerais & métaux',1150,3858,'',120],['Minerai de vrai-argent','Truesilver Ore','Artisanat','Minerais & métaux',2600,7911,'',30],['Barre de thorium','Thorium Bar','Artisanat','Minerais & métaux',2300,12359,'',80],['Barre de fer','Iron Bar','Artisanat','Minerais & métaux',820,3575,'',60],['Barre de mithril','Mithril Bar','Artisanat','Minerais & métaux',1350,3860,'',70],['Barre de vrai-argent','Truesilver Bar','Artisanat','Minerais & métaux',2900,6037,'',25],['Barre d’arcanite','Arcanite Bar','Artisanat','Minerais & métaux',128000,12360,'',8],
+  ['Étoffe runique','Runecloth','Artisanat','Tissus',780,14047,'',300],['Rouleau d’étoffe runique','Bolt of Runecloth','Artisanat','Tissus',3900,14048,'',90],['Étoffe de soie','Silk Cloth','Artisanat','Tissus',320,4306,'',150],['Cuir robuste','Rugged Leather','Artisanat','Cuirs',820,8170,'',180],
+  ['Sang-royal','Kingsblood','Artisanat','Herbes',420,3356,'',110],['Soleillette','Sungrass','Artisanat','Herbes',1350,8838,'',60],['Lotus noir','Black Lotus','Artisanat','Herbes',385000,13468,'',3],['Feu élémentaire','Elemental Fire','Artisanat','Élémentaire',2700,7068,'',40],['Poussière d’illusion','Illusion Dust','Artisanat','Enchantement',4600,16204,'',120],
+  ['Potion de soins supérieure','Superior Healing Potion','Consommables','Potions',2800,3928,'',85],['Potion de mana majeure','Major Mana Potion','Consommables','Potions',11500,13444,'',140],['Élixir de la mangouste','Elixir of the Mongoose','Consommables','Élixirs',21000,13452,'',45],['Flacon des titans','Flask of the Titans','Consommables','Flacons',380000,13510,'',4],['Bandage en étoffe runique épaisse','Heavy Runecloth Bandage','Consommables','Bandages',2100,14530,'',70],
+  ['Bottes de vitesse','Boots of Speed','Armures','Cuir',95000,1,'',1],['Épée longue en mithril','Mithril Longsword','Armes','Épées 1M',42000,2,'',1],['Sac en étoffe runique','Runecloth Bag','Sacs','',36000,14046,'',12],['Fiole de cristal','Crystal Vial','Réactifs','',2000,8925,'',30]];
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const now=Math.floor(Date.now()/36e5)*3600;S.hist={};
+ S.items=base.map(([nom,en,cat,sub,p,id,icon,v])=>{
+  const pts=[];let x=p;for(let h=30*24;h>=0;h--){x*=1+(rnd()-.5)*.05;x+=(p-x)*.03;pts.push([now-h*3600,Math.round(x)])}
+  if(id===10620)for(let h=1;h<=10;h++){const t=pts.length-11+h;pts[t][1]=Math.round(pts[t][1]*(1+2.2*h/10))}
   const days=[];for(let d=0;d<pts.length;d+=24)days.push(pts.slice(d,d+24).reduce((a,b)=>a+b[1],0)/Math.min(24,pts.length-d));
-  const cur=pts[pts.length-1][1],ago=pts[pts.length-25][1];const last7=days.slice(-8,-1);
-  const o={id:i+1,name:fr(name),en:name,cat:CATS[sub],price:cur,chg:(cur/ago-1)*100,avg7:last7.reduce((a,b)=>a+b,0)/last7.length,spark:days.slice(-14),url:'https://umbralmarket.com/forever'};
-  S.hist[o.id]=pts;return o;
- });
- S.houses=[{set:'B',label:'PvE'}];S.set='B';S.updated=Date.now()/1000;
+  const prix=pts.at(-1)[1],s7=days.slice(-8,-1);
+  const o={id,bkey:'',key:id+'|',nom,en,cat,sub,icon:'',prix,chg24:(prix/pts.at(-25)[1]-1)*100,ventes:v,qty:20,moy7:s7.reduce((a,b)=>a+b,0)/s7.length,spark:days.slice(-14)};
+  S.hist[o.key]=pts;return o});
+ S.byKey={};S.byId={};for(const o of S.items){S.byKey[o.key]=o;S.byId[o.id]=o}
+ S.recs=[{p:'mining',prod:12359,qty:1,reag:[[10620,1]]},{p:'mining',prod:3575,qty:1,reag:[[2772,1]]},{p:'mining',prod:3860,qty:1,reag:[[3858,1]]},{p:'mining',prod:6037,qty:1,reag:[[7911,1]]},
+  {p:'alchemy',prod:3928,qty:1,reag:[[8838,1],[3356,1],[8925,1]]},{p:'alchemy',prod:12360,qty:1,reag:[[12359,1],[3356,1]]},{p:'alchemy',prod:13452,qty:1,reag:[[8838,2],[8925,1]]},{p:'alchemy',prod:13510,qty:1,reag:[[13468,1],[8838,30],[8925,1]]},
+  {p:'tailoring',prod:14048,qty:1,reag:[[14047,4]]},{p:'tailoring',prod:14046,qty:1,reag:[[14048,5],[8170,2]]},{p:'first-aid',prod:14530,qty:1,reag:[[14047,2]]}];
+ S.house=0;S.taxe=S.faction==='neutral'?.15:.05;S.maj=Date.now()/1000;
 }
-
 async function history(o){
- if(S.demo){const p=S.hist[o.id];const n={'24h':25,'7d':7*24+1,'30d':p.length}[S.per];return p.slice(-n)}
- const r=await j(`history/${o.id}?region=${REGION}&house=${S.house}&period=${S.per}`);
+ if(S.demo){const p=S.hist[o.key];return p.slice(-({'24h':25,'7d':169,'30d':p.length}[S.per]))}
+ const r=await getJSON(`${API}history/${o.id}?region=${REGION}&house=${S.house}&period=${S.per}${o.bkey?'&bkey='+encodeURIComponent(o.bkey):''}`);
  const F=r.fields,t=F.indexOf('ts'),m=F.indexOf('med'),k=F.indexOf('mkt');
  return r.points.map(x=>[x[t],x[m]||x[k]]).filter(x=>x[1]>0);
 }
 
-// ---------- affichage ----------
-const ratio=o=>o.avg7?o.price/o.avg7:0;
-function chips(){
- const cats=['all',...new Set(S.items.map(o=>o.cat))].sort((a,b)=>a==='all'?-1:b==='all'?1:a===CATS[7]?-1:b===CATS[7]?1:a.localeCompare(b));
- $('chips').innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===S.cat}">${c==='all'?'Tout':esc(c)}${c==='all'&&S.items.some(o=>ratio(o)>=ALERT)?' · alertes':''}</button>`).join('');
+// ---------- favoris ----------
+const isFav=k=>S.fav.includes(k);
+function toggleFav(k){S.fav=isFav(k)?S.fav.filter(x=>x!==k):[...S.fav,k];store.set('fav',S.fav);renderFav();renderRows();renderHeroPin()}
+function renderFav(){
+ $('favn').textContent=S.fav.length;
+ const L=S.fav.map(k=>S.byKey[k]).filter(Boolean);
+ $('favl').innerHTML=L.length?L.map(o=>`<button class="fv" data-key="${esc(o.key)}">${img(o)}<span>${esc(o.nom)}</span><em>${money(o.prix)}<br><b class="${o.chg24>=0?'up':'down'}">${pct(o.chg24)}</b></em></button>`).join('')
+  :'<p style="margin:8px;color:var(--mute);font-size:14px">Appuie sur l’épingle d’un objet pour l’ajouter ici.</p>';
+}
+
+// ---------- marché ----------
+function renderCats(){
+ const cats=ORDRE.filter(c=>S.items.some(o=>o.cat===c));
+ $('cats').innerHTML=['Tout',...cats].map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===S.cat}">${esc(c)}</button>`).join('');
+ const subs=S.cat==='Tout'?[]:[...new Set(S.items.filter(o=>o.cat===S.cat&&o.sub).map(o=>o.sub))].sort((a,b)=>a.localeCompare(b,'fr'));
+ $('sub').hidden=subs.length<2;
+ $('sub').innerHTML=['',...subs].map(s=>`<button data-s="${esc(s)}" aria-pressed="${s===S.sub}">${s?esc(s):'Toutes'}</button>`).join('');
 }
 function spark(v,up){
- if(!v||v.length<2)return '';
+ if(!v||v.length<2)return '<span></span>';
  const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
- const pts=v.map((y,i)=>`${(i/(v.length-1)*84).toFixed(1)},${(30-(y-mn)/r*28).toFixed(1)}`).join(' ');
- return `<svg class="spark" viewBox="0 0 84 32" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(${up?'--up':'--down'})" stroke-width="1.6"/></svg>`;
+ return `<svg class="spark" viewBox="0 0 64 30" aria-hidden="true"><polyline points="${v.map((y,i)=>`${(i/(v.length-1)*64).toFixed(1)},${(28-(y-mn)/r*26).toFixed(1)}`).join(' ')}" fill="none" stroke="var(${up?'--up':'--down'})" stroke-width="1.6"/></svg>`;
 }
-function rows(){
- const q=S.q.toLowerCase();
- let L=S.items.filter(o=>(S.cat==='all'||o.cat===S.cat)&&(!q||o.name.toLowerCase().includes(q)||o.en.toLowerCase().includes(q)));
- L.sort((a,b)=>ratio(b)>=ALERT||ratio(a)>=ALERT?ratio(b)-ratio(a):a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name,'fr'));
- $('rows').innerHTML=L.length?L.map(o=>{const up=(o.chg??0)>=0,al=ratio(o)>=ALERT;
-  return `<div class="row" tabindex="0" role="button" data-id="${o.id}" aria-current="${S.sel&&S.sel.id===o.id}">
-   <div class="nmw"><img class="ic" loading="lazy" alt="" data-cat="${esc(o.cat)}" src="${esc(icoUrl(o))}"><div><div class="nm"><b>${esc(o.name)}</b>${al?`<span class="tag">+${Math.round((ratio(o)-1)*100)} %</span>`:''}</div><div class="sub">${esc(o.cat)}</div></div></div>
+function filtered(){
+ const q=S.q.trim().toLowerCase();
+ let L=S.items.filter(o=>(S.cat==='Tout'||o.cat===S.cat)&&(!S.sub||o.sub===S.sub)&&(!q||o.nom.toLowerCase().includes(q)||o.en.toLowerCase().includes(q)));
+ const al=o=>o.cat==='Artisanat'&&ratio(o)>=ALERT;
+ const f={pop:(a,b)=>b.ventes-a.ventes,hausse:(a,b)=>b.chg24-a.chg24,prix:(a,b)=>b.prix-a.prix,nom:(a,b)=>a.nom.localeCompare(b.nom,'fr')}[S.tri];
+ return L.sort((a,b)=>(al(b)-al(a))||f(a,b));
+}
+function renderRows(){
+ const L=filtered(),show=L.slice(0,S.page*PAGE);
+ $('rows').innerHTML=show.length?show.map(o=>{const up=o.chg24>=0,al=o.cat==='Artisanat'&&ratio(o)>=ALERT;
+  return `<div class="row" tabindex="0" role="button" data-key="${esc(o.key)}" aria-current="${S.sel&&S.sel.key===o.key}">
+   <div class="nmw" style="gap:10px">${img(o)}<div style="min-width:0"><div class="nm"><b>${esc(o.nom)}</b>${al?`<span class="tag">+${Math.round((ratio(o)-1)*100)} %</span>`:''}</div><div class="sub">${esc(ventes(o.ventes))}</div></div></div>
    ${spark(o.spark,up)}
-   <div class="px">${money(o.price)}<small class="${up?'up':'down'}">${o.chg==null?'':pct(+o.chg)}</small></div></div>`}).join(''):'<div class="empty">Aucun objet trouvé.</div>';
+   <div class="px">${money(o.prix)}<small class="${up?'up':'down'}">${pct(o.chg24)}</small></div>
+   <button class="pin" data-pin="${esc(o.key)}" aria-pressed="${isFav(o.key)}" aria-label="Épingler ${esc(o.nom)}">${PIN}</button></div>`}).join(''):'<div class="empty">Aucun objet trouvé.</div>';
+ $('more').hidden=L.length<=show.length;$('more').textContent=`Voir plus (${(L.length-show.length).toLocaleString('fr-FR')} restants)`;
 }
-async function hero(){
+function renderHeroPin(){const o=S.sel;if(!o)return;$('hpin').setAttribute('aria-pressed',isFav(o.key));$('hpin').setAttribute('aria-label',isFav(o.key)?'Retirer des favoris':'Épingler en favori')}
+async function renderHero(){
  const o=S.sel;if(!o)return;
- $('hname').textContent=o.name;const hi=$('hic');hi.dataset.cat=o.cat;delete hi.dataset.f;hi.src=icoUrl(o);$('hcat').textContent=o.cat;
- $('hprice').innerHTML=money(o.price);
- const up=(o.chg??0)>=0;$('hchg').className='chg '+(up?'up':'down');$('hchg').textContent=o.chg==null?'':pct(+o.chg)+' sur 24 h';
- $('halert').innerHTML=ratio(o)>=ALERT?`<span class="alert">Alerte : +${Math.round((ratio(o)-1)*100)} % vs moyenne 7 j</span>`:'';
+ $('hname').textContent=o.nom;$('hcat').textContent=o.cat+(o.sub?' › '+o.sub:'');
+ const hi=$('hic');hi.dataset.k=o.sub;delete hi.dataset.f;hi.src=icoUrl(o);
+ $('hprice').innerHTML=money(o.prix);
+ $('hchg').className='chg '+(o.chg24>=0?'up':'down');$('hchg').textContent=pct(o.chg24)+' sur 24 h';
+ $('hvol').textContent=ventes(o.ventes);
+ $('halert').innerHTML=ratio(o)>=ALERT?`<span class="alert">+${Math.round((ratio(o)-1)*100)} % vs moyenne 7 j</span>`:'';
+ renderHeroPin();
  try{S.pts=await history(o)}catch(e){S.pts=[]}
  draw();
 }
 function draw(){
  const svg=$('chart'),W=svg.clientWidth,H=svg.clientHeight,o=S.sel,P=S.pts||[];
- if(!o||P.length<2||!W){svg.innerHTML=`<text x="12" y="30" fill="var(--mute)" font-size="14">Pas encore d'historique.</text>`;return}
- const vals=P.map(p=>p[1]),lines=[o.avg7,o.avg7*ALERT].filter(Boolean);
- let mn=Math.min(...vals),mx=Math.max(...vals,o.avg7||0);
- if(o.avg7&&mx>o.avg7*ALERT*.75)mx=Math.max(mx,o.avg7*ALERT);
+ if(!o||P.length<2||!W){svg.innerHTML=W?`<text x="12" y="30" fill="var(--mute)" font-size="14">Pas encore d'historique.</text>`:'';return}
+ const vals=P.map(p=>p[1]);let mn=Math.min(...vals),mx=Math.max(...vals,o.moy7||0);
+ if(o.moy7&&mx>o.moy7*ALERT*.75)mx=Math.max(mx,o.moy7*ALERT);
  const pad=(mx-mn)*.08||1;mn-=pad;mx+=pad;
  const L=8,R=W-8,T=12,B=H-24,x=i=>L+i/(P.length-1)*(R-L),y=v=>B-(v-mn)/(mx-mn)*(B-T);
- const up=vals[vals.length-1]>=vals[0],col=up?'var(--up)':'var(--down)';
+ const col=vals.at(-1)>=vals[0]?'var(--up)':'var(--down)';
  const d=P.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
  const fmt=ts=>{const t=new Date(ts*1000);return S.per==='24h'?t.getHours()+'h':t.getDate()+'/'+(t.getMonth()+1)};
- let g=`<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`;
- g+=`<path d="${d}L${R},${B}L${L},${B}Z" fill="url(#fg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
- if(o.avg7)g+=`<line x1="${L}" x2="${R}" y1="${y(o.avg7)}" y2="${y(o.avg7)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
- if(o.avg7&&o.avg7*ALERT<=mx)g+=`<line x1="${L}" x2="${R}" y1="${y(o.avg7*ALERT)}" y2="${y(o.avg7*ALERT)}" stroke="var(--gold)" stroke-dasharray="5 5"/>`;
+ let g=`<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${R},${B}L${L},${B}Z" fill="url(#fg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+ if(o.moy7)g+=`<line x1="${L}" x2="${R}" y1="${y(o.moy7)}" y2="${y(o.moy7)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
+ if(o.moy7&&o.moy7*ALERT<=mx)g+=`<line x1="${L}" x2="${R}" y1="${y(o.moy7*ALERT)}" y2="${y(o.moy7*ALERT)}" stroke="var(--gold)" stroke-dasharray="5 5"/>`;
  for(const i of [0,Math.floor((P.length-1)/2),P.length-1])g+=`<text x="${x(i)}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="${i===0?'start':i===P.length-1?'end':'middle'}">${fmt(P[i][0])}</text>`;
  g+=`<g id="cur" visibility="hidden"><line id="cl" y1="${T}" y2="${B}" stroke="var(--mute)"/><circle id="cc" r="4" fill="${col}"/><text id="ct" y="${T+12}" font-size="13" font-weight="700" fill="var(--ink)"></text></g>`;
  svg.innerHTML=g;
- svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(P.length-1,Math.round((e.clientX-r.left-L)/(R-L)*(P.length-1))));
-  const X=x(i),Y=y(P[i][1]);$('cur').setAttribute('visibility','visible');$('cl').setAttribute('x1',X);$('cl').setAttribute('x2',X);
-  $('cc').setAttribute('cx',X);$('cc').setAttribute('cy',Y);const t=$('ct');const c=Math.round(P[i][1]);
-  t.textContent=`${fmt(P[i][0])} · ${money(c).replace(/<[^>]+>/g,'')}`;t.setAttribute('x',X>W/2?X-8:X+8);t.setAttribute('text-anchor',X>W/2?'end':'start')};
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(P.length-1,Math.round((e.clientX-r.left-L)/(R-L)*(P.length-1))));const X=x(i);
+  $('cur').setAttribute('visibility','visible');for(const a of ['x1','x2'])$('cl').setAttribute(a,X);$('cc').setAttribute('cx',X);$('cc').setAttribute('cy',y(P[i][1]));
+  const t=$('ct');t.textContent=`${fmt(P[i][0])} · ${plain(P[i][1])}`;t.setAttribute('x',X>W/2?X-8:X+8);t.setAttribute('text-anchor',X>W/2?'end':'start')};
  svg.onpointerleave=()=>{const c=$('cur');if(c)c.setAttribute('visibility','hidden')};
 }
-function select(o){S.sel=o;rows();hero()}
+function select(o){if(!o)return;S.sel=o;renderRows();renderHero()}
 
-async function load(){
- if(!Object.keys(FR).length){try{FR=await (await fetch('noms_fr.json')).json()}catch(e){}}
- $('upd').textContent='Chargement des prix…';
- try{if(S.demo)throw 0;await loadLive()}catch(e){if(!S.demo){S.demo=true;demoData();$('demo').style.display='block'}}
- $('set').innerHTML=S.houses.map(h=>`<option value="${esc(h.set)}"${h.set===S.set?' selected':''}>Serveurs ${esc(LBL[h.label]||h.label)}</option>`).join('');
- const t=new Date((S.updated||Date.now()/1000)*1000);
- $('upd').textContent=(S.demo?'Données d\'exemple · ':'')+`${S.faction==='neutral'?'HV neutre':'Alliance'} · ${S.items.length} matériaux · mis à jour à ${t.getHours()}h${String(t.getMinutes()).padStart(2,'0')}`;
- chips();
- const alerts=S.items.filter(o=>ratio(o)>=ALERT).sort((a,b)=>ratio(b)-ratio(a));
- const keep=S.sel&&S.items.find(o=>o.id===S.sel.id);
- select(keep||alerts[0]||S.items.find(o=>o.cat===CATS[7])||S.items[0]);
+// ---------- artisanat ----------
+function calc(r){
+ const prod=S.byId[r.prod];if(!prod)return null;
+ let cout=0,manque=false;const det=r.reag.map(([id,n])=>{const o=S.byId[id];if(!o)manque=true;else cout+=o.prix*n;return {o,id,n}});
+ const vente=prod.prix*r.qty*(1-S.taxe);
+ return {r,prod,det,cout,vente,manque,profit:manque?null:vente-cout};
+}
+function renderCraft(){
+ const profs=Object.keys(PROFS).filter(p=>S.recs.some(r=>r.p===p));
+ if(!profs.includes(S.prof))S.prof=profs[0];
+ $('profs').innerHTML=profs.map(p=>`<button data-p="${p}" aria-pressed="${p===S.prof}">${PROFS[p]}</button>`).join('');
+ let L=S.recs.filter(r=>r.p===S.prof).map(calc).filter(Boolean);
+ if($('rentable').checked)L=L.filter(c=>c.profit>0);
+ L.sort((a,b)=>(b.profit??-1e12)-(a.profit??-1e12));
+ $('recs').innerHTML=L.length?L.slice(0,150).map((c,i)=>{const k=c.r.p+c.r.prod+'-'+i,op=S.open[k];
+  return `<div class="rc"><div class="rch" data-open="${esc(k)}" role="button" tabindex="0" aria-expanded="${!!op}">
+   <div class="rcn">${img(c.prod)}<div style="min-width:0"><b>${c.r.qty>1?c.r.qty+' × ':''}${esc(c.prod.nom)}</b><span class="sub">${esc(ventes(c.prod.ventes))}</span></div></div>
+   <div class="pf ${c.profit==null?'':c.profit>=0?'up':'down'}">${c.profit==null?'Prix incomplet':(c.profit>=0?'+':'')+money(c.profit)}<small>${c.profit==null?'':Math.round(c.profit/Math.max(1,c.cout)*100)+' % de marge'}</small></div></div>
+   ${op?`<div class="rd">${c.det.map(d=>`<div><span>${d.n} × ${d.o?esc(d.o.nom):'Composant hors HV'}</span><span>${d.o?money(d.o.prix*d.n):'?'}</span></div>`).join('')}
+    <div class="t"><span>Coût total</span><span>${money(c.cout)}${c.manque?' + ?':''}</span></div>
+    <div><span>Vente (taxe HV ${Math.round(S.taxe*100)} % déduite)</span><span>${money(c.vente)}</span></div>
+    <div><a href="#" data-go="${esc(c.prod.key)}">Voir la courbe de ${esc(c.prod.nom)}</a></div></div>`:''}</div>`}).join('')
+  :'<div class="empty">Aucune recette rentable pour ce métier en ce moment. Décoche la case pour tout voir.</div>';
 }
 
-$('fa').parentElement.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.faction=b.dataset.f;store.set('f',S.faction);
- for(const x of e.currentTarget.children)x.setAttribute('aria-pressed',x===b);load()});
+function renderAll(){renderCats();renderRows();renderHero();renderFav();if(S.view==='craft')renderCraft()}
+function setView(v){S.view=v;$('marche').hidden=v!=='marche';$('craft').hidden=v!=='craft';
+ for(const b of $('vue').children)b.setAttribute('aria-pressed',b.dataset.v===v);if(v==='craft')renderCraft();else draw()}
+function goto(key){const o=S.byKey[key];if(!o)return;setView('marche');S.cat=o.cat;S.sub='';S.q='';$('q').value='';S.page=1;renderCats();select(o);
+ $('favp').hidden=true;$('favbtn').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'})}
+
+// ---------- événements ----------
+$('vue').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+$('hv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.faction=b.dataset.f;store.set('f',S.faction);
+ for(const x of $('hv').children)x.setAttribute('aria-pressed',x===b);load()});
 $('set').addEventListener('change',e=>{S.set=e.target.value;store.set('set',S.set);load()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.c;chips();rows()});
-$('q').addEventListener('input',e=>{S.q=e.target.value;rows()});
-$('rows').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)select(S.items.find(o=>o.id==r.dataset.id))});
-$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.row');if(r)select(S.items.find(o=>o.id==r.dataset.id))}});
-document.querySelector('.per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.per=b.dataset.p;
- for(const x of e.currentTarget.children)x.setAttribute('aria-pressed',x===b);hero()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.c;S.sub='';S.page=1;renderCats();renderRows()});
+$('sub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sub=b.dataset.s;S.page=1;renderCats();renderRows()});
+$('q').addEventListener('input',e=>{S.q=e.target.value;S.page=1;if(S.q&&S.cat!=='Tout'){S.cat='Tout';S.sub='';renderCats()}renderRows()});
+$('tri').addEventListener('change',e=>{S.tri=e.target.value;S.page=1;renderRows()});
+$('more').addEventListener('click',()=>{S.page++;renderRows()});
+$('rows').addEventListener('click',e=>{const p=e.target.closest('[data-pin]');if(p){e.stopPropagation();toggleFav(p.dataset.pin);return}
+ const r=e.target.closest('.row');if(r){select(S.byKey[r.dataset.key]);window.scrollTo({top:0,behavior:'smooth'})}});
+$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row'))select(S.byKey[e.target.dataset.key])});
+$('hpin').addEventListener('click',()=>S.sel&&toggleFav(S.sel.key));
+$('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.per=b.dataset.p;for(const x of $('per').children)x.setAttribute('aria-pressed',x===b);renderHero()});
+$('favbtn').addEventListener('click',()=>{const h=!$('favp').hidden;$('favp').hidden=h;$('favbtn').setAttribute('aria-expanded',!h)});
+$('favl').addEventListener('click',e=>{const b=e.target.closest('.fv');if(b)goto(b.dataset.key)});
+$('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.prof=b.dataset.p;renderCraft()});
+$('rentable').addEventListener('change',renderCraft);
+$('recs').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();goto(a.dataset.go);return}
+ const h=e.target.closest('[data-open]');if(h){S.open[h.dataset.open]=!S.open[h.dataset.open];renderCraft()}});
+$('recs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.open!==undefined){S.open[e.target.dataset.open]=!S.open[e.target.dataset.open];renderCraft()}});
+$('favico').innerHTML=PIN;$('hpin').innerHTML=PIN;
+for(const b of $('hv').children)b.setAttribute('aria-pressed',b.dataset.f===S.faction);
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
-for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.f===S.faction);
 load();
-// Ne recharge que si l'appli est ouverte à l'écran et que les prix ont plus d'une heure
-setInterval(()=>{if(!S.demo&&!document.hidden&&Date.now()/1000-(S.updated||0)>3900){S.houses=null;load()}},10*60*1000);
+setInterval(()=>{if(!S.demo&&!document.hidden&&Date.now()/1000-(S.maj||0)>3900){S.idx=null;load()}},10*60*1000);
 }
 </script>
 </body>
