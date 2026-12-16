@@ -10781,7 +10781,1766 @@
     7.8,
     ""
    ]
-  ]
+  ],
+  "17202": 0,
+  "14341": 0,
+  "13927": 0,
+  "21153": 0,
+  "1081": [
+   [
+    "Rampant des plaines géant",
+    "35-36",
+    "Hautes-terres d'Arathi",
+    51.6,
+    ""
+   ],
+   [
+    "Rampant des plaines",
+    "32-33",
+    "Hautes-terres d'Arathi",
+    48.2,
+    ""
+   ],
+   [
+    "Ancienne Rampemousse",
+    "26-27",
+    "Contreforts de Hautebrande",
+    43.3,
+    ""
+   ],
+   [
+    "Rôdeuse Ronce-sauvage",
+    "28-29",
+    "Orneval",
+    43.0,
+    ""
+   ],
+   [
+    "Matriarche des mousses profondes",
+    "22",
+    "Les Serres-Rocheuses",
+    41.4,
+    ""
+   ],
+   [
+    "Solitaire putride",
+    "25-26",
+    "Bois de la Pénombre",
+    40.8,
+    ""
+   ],
+   [
+    "Rampemousse géante",
+    "24-25",
+    "Contreforts de Hautebrande, Montagnes d'Alterac",
+    40.0,
+    ""
+   ],
+   [
+    "Crache-venin Ronce-sauvage",
+    "24-25",
+    "Orneval",
+    39.1,
+    ""
+   ],
+   [
+    "Jeune veuve noire",
+    "20-25",
+    "Bois de la Pénombre",
+    38.3,
+    ""
+   ],
+   [
+    "Grande tarentule",
+    "19-20",
+    "Les Carmines",
+    38.0,
+    ""
+   ]
+  ],
+  "3667": [
+   [
+    "Crocs-lames Sèchefange",
+    "40-41",
+    "Marécage d'Âprefange",
+    54.0,
+    ""
+   ],
+   [
+    "Crocilisque tacheté Sèchefange",
+    "38-39",
+    "Marécage d'Âprefange",
+    52.4,
+    ""
+   ],
+   [
+    "Mordeur Dents-de-scie",
+    "41-42",
+    "Marais des Chagrins",
+    51.9,
+    ""
+   ],
+   [
+    "Vile Mâchoire Sèchefange",
+    "36-37",
+    "Marécage d'Âprefange",
+    49.0,
+    ""
+   ],
+   [
+    "Mordeur Sèchefange",
+    "37-38",
+    "Marécage d'Âprefange",
+    48.8,
+    ""
+   ],
+   [
+    "Crocilisque Dents-de-scie",
+    "38-39",
+    "Marais des Chagrins",
+    47.6,
+    ""
+   ],
+   [
+    "Crocilisque marin",
+    "35-36",
+    "Vallée de Strangleronce",
+    47.5,
+    ""
+   ],
+   [
+    "Crocilisque Sèchefange",
+    "35-36",
+    "Marécage d'Âprefange",
+    47.1,
+    ""
+   ],
+   [
+    "Jeune crocilisque Dents-de-scie",
+    "35-36",
+    "Marais des Chagrins",
+    46.9,
+    ""
+   ],
+   [
+    "Crocilisque Gueule d'acier",
+    "35-36",
+    "Vallée de Strangleronce",
+    45.8,
+    ""
+   ]
+  ],
+  "729": [
+   [
+    "Vautour des Salines",
+    "32-34",
+    "Mille pointes",
+    49.8,
+    ""
+   ],
+   [
+    "Charognard des Salines",
+    "30-32",
+    "Mille pointes",
+    48.7,
+    ""
+   ],
+   [
+    "Grand déchireur",
+    "16-17",
+    "Marche de l'Ouest",
+    36.0,
+    ""
+   ],
+   [
+    "Vultros",
+    "26",
+    "Marche de l'Ouest",
+    35.8,
+    ""
+   ],
+   [
+    "Déchireur",
+    "13-14",
+    "Marche de l'Ouest",
+    33.6,
+    ""
+   ],
+   [
+    "Jeune déchireur",
+    "10-11",
+    "Marche de l'Ouest",
+    30.1,
+    ""
+   ],
+   [
+    "Contrebandier défias",
+    "11-12",
+    "Marche de l'Ouest",
+    0.0,
+    ""
+   ],
+   [
+    "Jeune Broche-tripes",
+    "12-13",
+    "Marche de l'Ouest",
+    0.0,
+    ""
+   ]
+  ],
+  "1468": [
+   [
+    "Ecumeur Branchie-bleue",
+    "28-29",
+    "Les Paluns",
+    44.7,
+    ""
+   ],
+   [
+    "Guerrier Branchie-bleue",
+    "24-25",
+    "Les Paluns",
+    43.0,
+    ""
+   ],
+   [
+    "Oracle Branchie-bleue",
+    "25-26",
+    "Les Paluns",
+    42.9,
+    ""
+   ],
+   [
+    "Marche-boue Branchie-bleue",
+    "23-24",
+    "Les Paluns",
+    42.6,
+    ""
+   ],
+   [
+    "Bondisseur Branchie-bleue",
+    "21-22",
+    "Les Paluns",
+    41.0,
+    ""
+   ],
+   [
+    "Fourrageur Branchie-bleue",
+    "22-23",
+    "Les Paluns",
+    40.4,
+    ""
+   ],
+   [
+    "Bondisseur Crache-sel",
+    "19-20",
+    "Orneval",
+    40.3,
+    ""
+   ],
+   [
+    "Guerrier Crache-sel",
+    "19-20",
+    "Orneval",
+    40.3,
+    ""
+   ],
+   [
+    "Marcheur de l'ombre murloc",
+    "21-22",
+    "Les Carmines",
+    40.1,
+    ""
+   ],
+   [
+    "Murloc Branchie-bleue",
+    "20-21",
+    "Les Paluns",
+    40.0,
+    ""
+   ]
+  ],
+  "12217": 0,
+  "11022": 0,
+  "4291": 0,
+  "3404": [
+   [
+    "Roc incendiaire",
+    "47-49",
+    "Tanaris",
+    40.4,
+    ""
+   ],
+   [
+    "Vautour putride",
+    "50-52",
+    "Maleterres de l'Ouest, Clairières de Tirisfal",
+    40.1,
+    ""
+   ],
+   [
+    "Ombre céleste",
+    "55-56",
+    "Défilé de Deuillevent",
+    40.0,
+    ""
+   ],
+   [
+    "Pourfendeur noir",
+    "46-48",
+    "Terres foudroyées",
+    39.4,
+    ""
+   ],
+   [
+    "Roc de feu",
+    "43-45",
+    "Tanaris",
+    38.2,
+    ""
+   ],
+   [
+    "Roc",
+    "41-43",
+    "Tanaris",
+    37.8,
+    ""
+   ],
+   [
+    "Busard géant",
+    "39-41",
+    "Terres ingrates",
+    34.5,
+    ""
+   ],
+   [
+    "Déchiqueteur de l’effroi",
+    "39-40",
+    "Désolace",
+    34.0,
+    ""
+   ],
+   [
+    "Zopilote",
+    "43",
+    "Tanaris",
+    33.6,
+    ""
+   ],
+   [
+    "Ancien busard des mésas",
+    "37-38",
+    "Hautes-terres d'Arathi",
+    33.5,
+    ""
+   ]
+  ],
+  "13930": 0,
+  "4461": [
+   [
+    "Flagellant Rougefange",
+    "40-41",
+    "Marécage d'Âprefange",
+    42.4,
+    ""
+   ],
+   [
+    "Traqueur de la jungle",
+    "40-41",
+    "Vallée de Strangleronce",
+    42.0,
+    ""
+   ],
+   [
+    "Tranchegueule rougefange",
+    "39-40",
+    "Marécage d'Âprefange",
+    42.0,
+    ""
+   ],
+   [
+    "Hurleur Rougefange",
+    "36-37",
+    "Marécage d'Âprefange",
+    41.9,
+    ""
+   ],
+   [
+    "Faucheur Rougefange",
+    "37-38",
+    "Marécage d'Âprefange",
+    40.7,
+    ""
+   ],
+   [
+    "Jeune Traqueur de la jungle",
+    "36-37",
+    "Vallée de Strangleronce",
+    40.0,
+    ""
+   ],
+   [
+    "Raptor Rougefange",
+    "35-36",
+    "Marécage d'Âprefange",
+    39.9,
+    ""
+   ],
+   [
+    "Raptor flagellant",
+    "35-36",
+    "Vallée de Strangleronce",
+    36.9,
+    ""
+   ],
+   [
+    "Charognard des hautes-terres",
+    "36-37",
+    "Hautes-terres d'Arathi",
+    36.8,
+    ""
+   ],
+   [
+    "Raptor de Strangleronce",
+    "33-34",
+    "Vallée de Strangleronce",
+    35.3,
+    ""
+   ]
+  ],
+  "13893": 0,
+  "20520": [
+   [
+    "Nécromancien Scholomance",
+    "58-59",
+    "",
+    39.4,
+    ""
+   ],
+   [
+    "Invocateur des ténèbres de Scholomance",
+    "58-59",
+    "",
+    33.9,
+    ""
+   ],
+   [
+    "Etudiant torturé",
+    "59-61",
+    "",
+    15.1,
+    ""
+   ],
+   [
+    "Néophyte perdu",
+    "61-62",
+    "",
+    13.5,
+    ""
+   ],
+   [
+    "Exhalombre de Karazhan",
+    "59-61",
+    "",
+    13.0,
+    ""
+   ],
+   [
+    "Novice raté",
+    "60-62",
+    "",
+    13.0,
+    ""
+   ],
+   [
+    "Dame Illucia Barov",
+    "60",
+    "",
+    12.9,
+    ""
+   ],
+   [
+    "Nécromancien perdu",
+    "60-61",
+    "",
+    12.8,
+    ""
+   ],
+   [
+    "Conjurateur impénitent",
+    "58-60",
+    "",
+    12.6,
+    ""
+   ],
+   [
+    "Le Voracien",
+    "60",
+    "",
+    12.4,
+    ""
+   ]
+  ],
+  "12643": 0,
+  "4359": [
+   [
+    "Leurre",
+    "",
+    "",
+    80.0,
+    ""
+   ],
+   [
+    "Bâtisseur de la KapitalRisk",
+    "20-21",
+    "Les Serres-Rocheuses",
+    5.8,
+    ""
+   ],
+   [
+    "Ingénieur de la KapitalRisk",
+    "20-21",
+    "Les Serres-Rocheuses",
+    5.1,
+    ""
+   ],
+   [
+    "Gardien des moissons",
+    "14-15",
+    "Marche de l'Ouest",
+    4.9,
+    ""
+   ],
+   [
+    "Moissonneur",
+    "17-18",
+    "Marche de l'Ouest",
+    4.7,
+    ""
+   ],
+   [
+    "Ingénieur gobelin",
+    "18-19",
+    "",
+    4.1,
+    ""
+   ],
+   [
+    "Déchireur Warsong",
+    "27-28",
+    "Orneval",
+    3.9,
+    ""
+   ],
+   [
+    "Artisan gobelin",
+    "18-19",
+    "",
+    3.5,
+    ""
+   ],
+   [
+    "Golem des moissons",
+    "11-12",
+    "Marche de l'Ouest",
+    2.6,
+    ""
+   ],
+   [
+    "Artisan Sniggles",
+    "16",
+    "Les Tarides",
+    2.5,
+    ""
+   ]
+  ],
+  "3173": [
+   [
+    "Patriarche ours noir",
+    "16-17",
+    "Loch Modan",
+    39.2,
+    ""
+   ],
+   [
+    "Vieil ours des chardons",
+    "16-17",
+    "Sombrivage",
+    38.0,
+    ""
+   ],
+   [
+    "Vieil ours noir",
+    "13-14",
+    "Loch Modan",
+    37.3,
+    ""
+   ],
+   [
+    "Ours des chardons enragé",
+    "13-14",
+    "Sombrivage",
+    37.0,
+    ""
+   ],
+   [
+    "Ours des chardons",
+    "11-12",
+    "Sombrivage",
+    36.6,
+    ""
+   ],
+   [
+    "Ancien ours noir",
+    "11-12",
+    "Loch Modan",
+    34.9,
+    ""
+   ],
+   [
+    "Vieil ours féroce",
+    "11-12",
+    "Forêt des Pins-Argentés",
+    34.9,
+    ""
+   ],
+   [
+    "Vieil ours géant",
+    "12-13",
+    "Forêt des Pins-Argentés",
+    34.8,
+    ""
+   ],
+   [
+    "Mère de la tanière",
+    "18-19",
+    "Sombrivage",
+    23.7,
+    ""
+   ],
+   [
+    "Bjarn",
+    "12",
+    "Dun Morogh",
+    22.5,
+    ""
+   ]
+  ],
+  "2581": 0,
+  "17057": [
+   [
+    "Trancheur frénétique",
+    "31-32",
+    "Vallée de Strangleronce",
+    100.0,
+    "dépeçage"
+   ],
+   [
+    "Furie côtière",
+    "14-16",
+    "Sombrivage",
+    100.0,
+    "dépeçage"
+   ],
+   [
+    "Furie du loch",
+    "12-13",
+    "Loch Modan",
+    100.0,
+    "dépeçage"
+   ],
+   [
+    "Furie des récifs",
+    "14-15",
+    "Forêt des Pins-Argentés",
+    100.0,
+    "dépeçage"
+   ],
+   [
+    "Dent-pointue",
+    "35",
+    "Hautes-terres d'Arathi",
+    100.0,
+    "dépeçage"
+   ],
+   [
+    "Furie lacustre",
+    "15-16",
+    "Montagnes d'Alterac, Forêt des Pins-Argentés",
+    100.0,
+    "dépeçage"
+   ],
+   [
+    "Furie des marais",
+    "14-15",
+    "Les Tarides",
+    100.0,
+    "dépeçage"
+   ],
+   [
+    "Claqueur Bourbecoque",
+    "39-40",
+    "Marécage d'Âprefange",
+    70.2,
+    ""
+   ],
+   [
+    "Rampant Claquesec",
+    "33-34",
+    "Désolace",
+    68.7,
+    ""
+   ],
+   [
+    "Pinceur Claquesec",
+    "34-35",
+    "Désolace",
+    64.9,
+    ""
+   ]
+  ],
+  "11135": [
+   [
+    "Lieutenant Doren",
+    "60",
+    "Vallée de Strangleronce",
+    null,
+    ""
+   ],
+   [
+    "Archevêque Benedictus",
+    "9999",
+    "Hurlevent",
+    null,
+    ""
+   ],
+   [
+    "Grande exécutrice Darthalia",
+    "60",
+    "Contreforts de Hautebrande",
+    null,
+    ""
+   ],
+   [
+    "Varimathras",
+    "9999",
+    "Fossoyeuse",
+    null,
+    ""
+   ],
+   [
+    "Gyll",
+    "55",
+    "Vallée de Strangleronce",
+    null,
+    ""
+   ],
+   [
+    "Brakgul Deathbringer",
+    "61",
+    "Orgrimmar",
+    null,
+    ""
+   ],
+   [
+    "Dame Jaina Proudmoore",
+    "9999",
+    "Marécage d'Âprefange",
+    null,
+    ""
+   ],
+   [
+    "Velarok Lamevent",
+    "55",
+    "Gorge des Vents brûlants",
+    null,
+    ""
+   ],
+   [
+    "Buliwyf Stonehand",
+    "50",
+    "Forgefer",
+    null,
+    ""
+   ],
+   [
+    "Archibald",
+    "50",
+    "Fossoyeuse",
+    null,
+    ""
+   ]
+  ],
+  "8827": 0,
+  "2677": [
+   [
+    "Horreur sanglier de guerre",
+    "37",
+    "",
+    41.6,
+    ""
+   ],
+   [
+    "Agam'ar décrépi",
+    "28",
+    "",
+    41.2,
+    ""
+   ],
+   [
+    "Sanglier de guerre corrompu",
+    "34",
+    "",
+    41.2,
+    ""
+   ],
+   [
+    "Agam'ar enragé",
+    "25-26",
+    "",
+    39.0,
+    ""
+   ],
+   [
+    "Agam'ar",
+    "24-25",
+    "",
+    38.0,
+    ""
+   ],
+   [
+    "Ancien sanglier des montagnes",
+    "16-17",
+    "Loch Modan",
+    31.5,
+    ""
+   ],
+   [
+    "Grand Broche-tripes",
+    "16-17",
+    "Les Carmines, Marche de l'Ouest",
+    30.6,
+    ""
+   ],
+   [
+    "Sanglier des montagnes galeux",
+    "14-15",
+    "Loch Modan",
+    29.9,
+    ""
+   ],
+   [
+    "Broche-tripes",
+    "14-15",
+    "Marche de l'Ouest",
+    27.5,
+    ""
+   ],
+   [
+    "Fouailleventre",
+    "24",
+    "Les Carmines",
+    26.6,
+    ""
+   ]
+  ],
+  "16766": 0,
+  "2674": [
+   [
+    "Crustacé carnassier",
+    "23-25",
+    "",
+    42.5,
+    ""
+   ],
+   [
+    "Clampant épineux",
+    "20-21",
+    "Orneval",
+    41.8,
+    ""
+   ],
+   [
+    "Crustacé épineux",
+    "25-26",
+    "",
+    40.7,
+    ""
+   ],
+   [
+    "Clampant cliquetant",
+    "19-20",
+    "Orneval",
+    39.1,
+    ""
+   ],
+   [
+    "Crustacé luisant",
+    "22-25",
+    "",
+    38.7,
+    ""
+   ],
+   [
+    "Clampant des récifs enragé",
+    "20-21",
+    "Sombrivage",
+    38.5,
+    ""
+   ],
+   [
+    "Clampant du rivage",
+    "17-18",
+    "Marche de l'Ouest",
+    37.2,
+    ""
+   ],
+   [
+    "Clampant des mers",
+    "15-16",
+    "Marche de l'Ouest",
+    36.9,
+    ""
+   ],
+   [
+    "Clampant des marées incrusté",
+    "18-20",
+    "Sombrivage",
+    36.8,
+    ""
+   ],
+   [
+    "Clampant des récifs",
+    "15-17",
+    "Sombrivage",
+    35.2,
+    ""
+   ]
+  ],
+  "4377": [
+   [
+    "Déchiqueteur léger de la KapitalRisk",
+    "20-21",
+    "Les Serres-Rocheuses",
+    11.3,
+    ""
+   ],
+   [
+    "Déchiqueteur de la KapitalRisk",
+    "37",
+    "Vallée de Strangleronce",
+    10.1,
+    ""
+   ],
+   [
+    "Mécanicien de la KapitalRisk",
+    "34-35",
+    "Vallée de Strangleronce",
+    9.4,
+    ""
+   ],
+   [
+    "Bricoleur de la KapitalRisk",
+    "40-41",
+    "Vallée de Strangleronce",
+    7.4,
+    ""
+   ],
+   [
+    "XT:4",
+    "23",
+    "Les Serres-Rocheuses",
+    7.1,
+    ""
+   ],
+   [
+    "XT:9",
+    "23",
+    "Les Serres-Rocheuses",
+    6.9,
+    ""
+   ],
+   [
+    "Mécano-Glaceur",
+    "31-41",
+    "",
+    6.2,
+    ""
+   ],
+   [
+    "Forgeur de machines de la KapitalRisk",
+    "21-22",
+    "Les Serres-Rocheuses",
+    6.1,
+    ""
+   ],
+   [
+    "Tenue de maintien de l'ordre",
+    "30-41",
+    "",
+    6.0,
+    ""
+   ],
+   [
+    "Mécano-Brûleur",
+    "30-41",
+    "",
+    5.9,
+    ""
+   ]
+  ],
+  "7080": [
+   [
+    "Hydrogénos",
+    "57",
+    "",
+    13.1,
+    ""
+   ],
+   [
+    "Horreur toxique",
+    "53-54",
+    "Gangrebois",
+    5.6,
+    ""
+   ],
+   [
+    "Frijidar",
+    "60",
+    "Berceau-de-l'Hiver",
+    3.6,
+    ""
+   ],
+   [
+    "Horreur corrompue",
+    "56-57",
+    "Maleterres de l'Est",
+    3.1,
+    ""
+   ],
+   [
+    "Envahisseur aqueux",
+    "56-58",
+    "Berceau-de-l'Hiver",
+    3.0,
+    ""
+   ],
+   [
+    "Monstruosité de la peste",
+    "57-58",
+    "Maleterres de l'Est",
+    2.8,
+    ""
+   ],
+   [
+    "Fléau",
+    "54-55",
+    "Maleterres de l'Est",
+    2.4,
+    ""
+   ],
+   [
+    "Ravageur de la peste",
+    "55-56",
+    "Maleterres de l'Est",
+    2.3,
+    ""
+   ],
+   [
+    "Templier d'azur",
+    "60",
+    "Silithus",
+    -0.0,
+    ""
+   ],
+   [
+    "Le duc des Profondeurs",
+    "62",
+    "Silithus",
+    -0.1,
+    ""
+   ]
+  ],
+  "15992": 0,
+  "5633": 0,
+  "16202": 0,
+  "4337": [
+   [
+    "Rôdeuse putride",
+    "52-53",
+    "Maleterres de l'Ouest",
+    12.1,
+    ""
+   ],
+   [
+    "Démon des cryptes",
+    "53-54",
+    "Maleterres de l'Est",
+    12.1,
+    ""
+   ],
+   [
+    "Rôdeuse pestilentielle",
+    "54-55",
+    "Maleterres de l'Ouest",
+    12.0,
+    ""
+   ],
+   [
+    "Araignée de lave incendiaire",
+    "45-47",
+    "Gorge des Vents brûlants",
+    12.0,
+    ""
+   ],
+   [
+    "Marcheur des cryptes",
+    "55-56",
+    "Maleterres de l'Est",
+    11.7,
+    ""
+   ],
+   [
+    "Horreur des cryptes",
+    "57-58",
+    "Maleterres de l'Est",
+    11.6,
+    ""
+   ],
+   [
+    "Rôdeuse venimeuse des brumes",
+    "50-51",
+    "Maleterres de l'Ouest, Clairières de Tirisfal",
+    11.4,
+    ""
+   ],
+   [
+    "Grande araignée de lave",
+    "47-49",
+    "Gorge des Vents brûlants",
+    11.3,
+    ""
+   ],
+   [
+    "Pourfendeur des cryptes",
+    "58-59",
+    "Maleterres de l'Est",
+    11.3,
+    ""
+   ],
+   [
+    "Traqueuse des rochers",
+    "57-58",
+    "Silithus",
+    11.1,
+    ""
+   ]
+  ],
+  "1206": [
+   [
+    "Géoprêtresse Gukk'rok",
+    "19",
+    "Les Tarides",
+    33.3,
+    ""
+   ],
+   [
+    "Limace bestiale",
+    "19",
+    "Les Tarides",
+    16.7,
+    ""
+   ],
+   [
+    "Gibblesnik",
+    "28",
+    "Mille pointes",
+    16.7,
+    ""
+   ],
+   [
+    "Concubine de Haut-perchoir roussie",
+    "28-29",
+    "Mille pointes",
+    12.5,
+    ""
+   ],
+   [
+    "Lupos",
+    "23",
+    "Bois de la Pénombre",
+    10.0,
+    ""
+   ],
+   [
+    "Boahn",
+    "20",
+    "",
+    10.0,
+    ""
+   ],
+   [
+    "Fils d'Arugal",
+    "24-25",
+    "Forêt des Pins-Argentés",
+    7.1,
+    ""
+   ],
+   [
+    "Dragon frappeur",
+    "26-27",
+    "Orneval",
+    5.0,
+    ""
+   ],
+   [
+    "Mâchouilleur",
+    "30",
+    "",
+    5.0,
+    ""
+   ],
+   [
+    "Gerenzo Wrenchwhistle",
+    "27",
+    "Les Serres-Rocheuses",
+    4.0,
+    ""
+   ]
+  ],
+  "3857": [
+   [
+    "Bête d'entropie",
+    "51-52",
+    "Gangrebois",
+    19.1,
+    ""
+   ],
+   [
+    "Horreur d'entropie",
+    "53-54",
+    "Gangrebois",
+    18.8,
+    ""
+   ],
+   [
+    "Elémentaire flamboyant",
+    "45-47",
+    "Gorge des Vents brûlants",
+    17.4,
+    ""
+   ],
+   [
+    "Brasier vivant",
+    "54-55",
+    "Cratère d'Un'Goro",
+    17.2,
+    ""
+   ],
+   [
+    "Elémentaire de brûlure",
+    "53-54",
+    "Cratère d'Un'Goro",
+    17.1,
+    ""
+   ],
+   [
+    "Elémentaire infernal",
+    "47-49",
+    "Gorge des Vents brûlants",
+    17.0,
+    ""
+   ],
+   [
+    "Elémentaire de magma",
+    "46-48",
+    "Gorge des Vents brûlants",
+    17.0,
+    ""
+   ],
+   [
+    "Ancien noirci",
+    "27-28",
+    "Les Serres-Rocheuses",
+    16.8,
+    ""
+   ],
+   [
+    "Garde du feu flamboyant",
+    "52-54",
+    "",
+    15.9,
+    ""
+   ],
+   [
+    "Ancien calciné",
+    "25-26",
+    "Les Serres-Rocheuses",
+    15.5,
+    ""
+   ]
+  ],
+  "2454": 0,
+  "6530": [
+   [
+    "Mort déchaîné",
+    "58-60",
+    "",
+    33.3,
+    ""
+   ],
+   [
+    "Cadavre réanimé",
+    "58-59",
+    "",
+    32.1,
+    ""
+   ],
+   [
+    "Goule des épines",
+    "37-38",
+    "",
+    31.2,
+    ""
+   ],
+   [
+    "Goule Ecorcheuse-d'os",
+    "38-39",
+    "",
+    30.8,
+    ""
+   ],
+   [
+    "Corps instable",
+    "58-59",
+    "",
+    30.8,
+    ""
+   ],
+   [
+    "Mort angoissé",
+    "31-33",
+    "",
+    30.6,
+    ""
+   ],
+   [
+    "Goule cannibale",
+    "54-55",
+    "Maleterres de l'Est",
+    30.6,
+    ""
+   ],
+   [
+    "Goule glaciale",
+    "55-56",
+    "Maleterres de l'Ouest",
+    30.4,
+    ""
+   ],
+   [
+    "Goule incendiaire",
+    "55-56",
+    "Maleterres de l'Ouest",
+    30.0,
+    ""
+   ],
+   [
+    "Goule purulente",
+    "54-55",
+    "Maleterres de l'Ouest",
+    29.7,
+    ""
+   ]
+  ],
+  "18641": 0,
+  "8154": [
+   [
+    "Clack le Ravageur",
+    "53",
+    "Terres foudroyées",
+    80.0,
+    "dépeçage"
+   ],
+   [
+    "Scorpide flagellant",
+    "43-44",
+    "Tanaris",
+    40.6,
+    "dépeçage"
+   ],
+   [
+    "Dard des Abysses",
+    "50-52",
+    "",
+    40.5,
+    "dépeçage"
+   ],
+   [
+    "Scorpide chasseur",
+    "40-41",
+    "Tanaris",
+    40.4,
+    "dépeçage"
+   ],
+   [
+    "Aiguillonneur scorpok",
+    "50-51",
+    "Terres foudroyées",
+    40.3,
+    "dépeçage"
+   ],
+   [
+    "Scorpide des sables",
+    "46-47",
+    "Tanaris",
+    40.3,
+    "dépeçage"
+   ],
+   [
+    "Scorpide de la Faille mortel",
+    "42-43",
+    "",
+    40.2,
+    "dépeçage"
+   ],
+   [
+    "Scorpide fouisseur de dune",
+    "46-47",
+    "Tanaris",
+    38.3,
+    "dépeçage"
+   ],
+   [
+    "Scorpide dard-venin",
+    "52-53",
+    "Steppes ardentes",
+    20.5,
+    "dépeçage"
+   ],
+   [
+    "Scorpide fouet-mortel",
+    "54-55",
+    "Steppes ardentes",
+    19.9,
+    "dépeçage"
+   ]
+  ],
+  "6052": 0,
+  "1710": [
+   [
+    "Kaskk",
+    "40",
+    "Désolace",
+    100.0,
+    ""
+   ],
+   [
+    "Capitaine qiraji Ka'rak",
+    "40",
+    "Mille pointes",
+    27.8,
+    ""
+   ],
+   [
+    "Diathorus le Chercheur",
+    "34",
+    "Orneval",
+    20.0,
+    ""
+   ],
+   [
+    "Molok l’Anéantisseur",
+    "39",
+    "Hautes-terres d'Arathi",
+    16.7,
+    ""
+   ],
+   [
+    "Général de brigade qiraji Pax-lish",
+    "60",
+    "Tanaris, Silithus",
+    9.6,
+    ""
+   ],
+   [
+    "Intrus gangrené",
+    "35-38",
+    "Marais des Chagrins, Désolace",
+    8.4,
+    ""
+   ],
+   [
+    "Morloch",
+    "58",
+    "",
+    7.8,
+    ""
+   ],
+   [
+    "Intrus gangrené",
+    "55-58",
+    "Steppes ardentes, Maleterres de l'Est",
+    7.4,
+    ""
+   ],
+   [
+    "Invocateur de la Lame ardente",
+    "39-40",
+    "Désolace",
+    6.8,
+    ""
+   ],
+   [
+    "Yéti géant",
+    "33-34",
+    "Montagnes d'Alterac",
+    6.2,
+    ""
+   ]
+  ],
+  "7078": [
+   [
+    "Le Coeur du Magma",
+    "9999",
+    "",
+    100.0,
+    ""
+   ],
+   [
+    "Messager de Sulfuron",
+    "9999",
+    "",
+    83.8,
+    ""
+   ],
+   [
+    "Gehennas",
+    "9999",
+    "",
+    79.4,
+    ""
+   ],
+   [
+    "Shazzrah",
+    "9999",
+    "",
+    76.7,
+    ""
+   ],
+   [
+    "Golemagg l'Incinérateur",
+    "9999",
+    "",
+    76.6,
+    ""
+   ],
+   [
+    "Lucifron",
+    "9999",
+    "",
+    74.6,
+    ""
+   ],
+   [
+    "Baron Geddon",
+    "9999",
+    "",
+    73.7,
+    ""
+   ],
+   [
+    "Golemagg l'Incinérateur",
+    "9999",
+    "",
+    72.5,
+    ""
+   ],
+   [
+    "Gehennas",
+    "9999",
+    "",
+    71.7,
+    ""
+   ],
+   [
+    "Baron Geddon",
+    "9999",
+    "",
+    70.9,
+    ""
+   ]
+  ],
+  "21072": 0,
+  "20750": 0,
+  "3826": 0,
+  "10998": [
+   [
+    "Gryan Stoutmantle",
+    "35",
+    "Marche de l'Ouest",
+    null,
+    ""
+   ],
+   [
+    "Grande exécutrice Darthalia",
+    "60",
+    "Contreforts de Hautebrande",
+    null,
+    ""
+   ],
+   [
+    "Aethalas",
+    "61",
+    "Darnassus",
+    null,
+    ""
+   ],
+   [
+    "Varimathras",
+    "9999",
+    "Fossoyeuse",
+    null,
+    ""
+   ],
+   [
+    "Willix l’Importateur",
+    "27",
+    "",
+    null,
+    ""
+   ],
+   [
+    "Woo Ping",
+    "50",
+    "Hurlevent",
+    null,
+    ""
+   ],
+   [
+    "Illiyana Moonblaze",
+    "55",
+    "Orneval",
+    null,
+    ""
+   ],
+   [
+    "Bragok",
+    "55",
+    "Les Tarides",
+    null,
+    ""
+   ]
+  ],
+  "13468": [
+   [
+    "Le Coeur du Magma",
+    "9999",
+    "",
+    100.0,
+    ""
+   ],
+   [
+    "Mushgog",
+    "60",
+    "Féralas",
+    -1.4,
+    ""
+   ]
+  ],
+  "14530": 0,
+  "2516": 0,
+  "8949": 0,
+  "11184": [
+   [
+    "Garde de pierre",
+    "60-61",
+    "Cratère d'Un'Goro",
+    -0.0,
+    ""
+   ],
+   [
+    "Simona la Discrète",
+    "60",
+    "Cratère d'Un'Goro",
+    -0.2,
+    ""
+   ]
+  ],
+  "4390": 0,
+  "1210": [
+   [
+    "Capitaine Namier",
+    "20",
+    "Forêt des Pins-Argentés",
+    50.0,
+    ""
+   ],
+   [
+    "Fenouillard",
+    "12",
+    "Forêt d'Elwynn",
+    33.3,
+    ""
+   ],
+   [
+    "Caedakar le Vicieux",
+    "24",
+    "Sombrivage",
+    33.3,
+    ""
+   ],
+   [
+    "Batteur lacustre",
+    "25",
+    "Les Carmines",
+    33.3,
+    ""
+   ],
+   [
+    "Bruuz",
+    "20",
+    "Les Tarides",
+    33.3,
+    ""
+   ],
+   [
+    "Duriel Moonfire",
+    "24",
+    "Orneval",
+    25.0,
+    ""
+   ],
+   [
+    "Leprithus",
+    "19",
+    "Marche de l'Ouest",
+    20.0,
+    ""
+   ],
+   [
+    "Ecorcheur mortel",
+    "11",
+    "Durotar",
+    10.0,
+    ""
+   ],
+   [
+    "Boss Galgosh",
+    "22",
+    "Loch Modan",
+    7.7,
+    ""
+   ],
+   [
+    "Copiste de Dalaran",
+    "21",
+    "Forêt des Pins-Argentés",
+    7.1,
+    ""
+   ]
+  ],
+  "1251": 0
  },
  "195": "Bottes en étoffe rapiécées",
  "711": "Gants en étoffe rapiécés",
@@ -11582,5 +13341,405 @@
  "4308": "Brassards verts en lin",
  "4309": "Culottes en lin cousu main",
  "4310": "Gants en laine épaisse",
- "4311": "Cape en laine épaisse"
+ "4311": "Cape en laine épaisse",
+ "44": "Pantalon d'écuyer",
+ "925": "Fléau",
+ "1938": "Marteau majeur",
+ "2426": "Bottes brigandines",
+ "2431": "Pantalon brun-roux",
+ "3591": "Ceinture matelassée",
+ "3891": "Casque en anneaux doublés",
+ "3998": "Protège-épaules en écailles laminées",
+ "4312": "Bottes en lin à semelle souple",
+ "4313": "Bottes rouges en laine",
+ "4314": "Épaulières à double couture en laine",
+ "4315": "Epaulières renforcées en laine",
+ "4316": "Pantalon en laine épaisse",
+ "4317": "Pantalon du phénix",
+ "4318": "Gants de méditation",
+ "4319": "Gants azur en soie",
+ "4320": "Bottes en soie d'araignée",
+ "4321": "Mules en soie d'araignée",
+ "4322": "Capuche d'enchanteur",
+ "4323": "Chaperon des ombres",
+ "4324": "Gilet azur en soie",
+ "4325": "Bottes de l'enchanteur",
+ "4326": "Longue cape en soie",
+ "4327": "Cape glaciale",
+ "4328": "Ceinture de l'araignée",
+ "4329": "Ceinture de l'étoile",
+ "4330": "Chemise rouge d'apparat",
+ "4331": "Gants du phénix",
+ "4332": "Chemise jaune éclatant",
+ "4333": "Chemise noire en soie",
+ "4334": "Chemise blanche habillée",
+ "4335": "Riche chemise violette en soie",
+ "4336": "Chemise noire de bretteur",
+ "4337": "Soie d'araignée épaisse",
+ "4338": "Etoffe de tisse-mage",
+ "4339": "Rouleau de tisse-mage",
+ "4340": "Teinture grise",
+ "4341": "Teinture jaune",
+ "4342": "Teinture pourpre",
+ "4343": "Pantalon marron en lin",
+ "4344": "Chemise marron en lin",
+ "4345": "Patron : Bottes rouges en laine",
+ "4346": "Patron : Cape en laine épaisse",
+ "4347": "Patron : Epaulières renforcées en laine",
+ "4348": "Patron : Gants du phénix",
+ "4349": "Patron : Pantalon du phénix",
+ "4350": "Patron : Mules en soie d'araignée",
+ "4351": "Patron : Chaperon des ombres",
+ "4352": "Patron : Bottes de l'enchanteur",
+ "4353": "Patron : Ceinture de l'araignée",
+ "4354": "Patron : Riche chemise violette en soie",
+ "4355": "Patron : Cape glaciale",
+ "4356": "Patron : Ceinture de l'étoile",
+ "4357": "Poudre d'explosion basique",
+ "4358": "Dynamite basique",
+ "4359": "Poignée de boulons en cuivre",
+ "4360": "Bombe grossière en cuivre",
+ "4361": "Tube en cuivre",
+ "4362": "Espingole grossière",
+ "4363": "Modulateur en cuivre",
+ "4364": "Poudre d'explosion grossière",
+ "4365": "Dynamite grossière",
+ "4366": "Leurre",
+ "4367": "Petite charge d'hydroglycérine",
+ "4368": "Lunettes de tigre volant",
+ "4369": "Tromblon mortel",
+ "4370": "Grande bombe en cuivre",
+ "4371": "Tube en bronze",
+ "4372": "Espingole amoureusement construite",
+ "4373": "Lunettes des ombres",
+ "4374": "Petite bombe en bronze",
+ "4375": "Bidule bourdonnant en bronze",
+ "4376": "Pare-flammes",
+ "4377": "Poudre d'explosion majeure",
+ "4378": "Dynamite puissante",
+ "4379": "Fusil plaqué argent",
+ "4380": "Grande bombe en bronze",
+ "4381": "Recombobulateur mineur",
+ "4382": "Structure en bronze",
+ "4383": "Carabine vise-lune",
+ "4384": "Mouton explosif",
+ "4385": "Lunettes teintées vertes",
+ "4386": "Pare-glace",
+ "4387": "Contrefiche en fer",
+ "4388": "Rayon discombobulateur",
+ "4389": "Gyrochronatome",
+ "4390": "Grenade en fer",
+ "4391": "Kit de moissonneur compact",
+ "4392": "Leurre perfectionné",
+ "4393": "Monocle d'artisan",
+ "4394": "Grande bombe en fer",
+ "4395": "Mine gobeline",
+ "4396": "Petit dragon mécanique",
+ "4397": "Système d'occultation gnome",
+ "4398": "Grande charge d'hydroglycérine",
+ "4399": "Crosse en bois",
+ "4400": "Crosse lourde",
+ "4401": "Caisse d'Ecureuil mécanique",
+ "4402": "Petit sac de flammes",
+ "4403": "Mortier portable en bronze",
+ "4404": "Contact en argent",
+ "4405": "Lunette basique",
+ "4406": "Lunette standard",
+ "4407": "Lunette de précision",
+ "4408": "Schéma : Ecureuil mécanique",
+ "4409": "Schéma : Petite charge d'hydroglycérine",
+ "4410": "Schéma : Lunettes des ombres",
+ "4411": "Schéma : Pare-flammes",
+ "4412": "Schéma : Carabine vise-lune",
+ "4413": "Schéma : Rayon discombobulateur",
+ "4414": "Schéma : Mortier portable en bronze",
+ "4415": "Schéma : Monocle de l'artisan",
+ "4416": "Schéma : Mine gobeline",
+ "4417": "Schéma : Grande charge d'hydroglycérine",
+ "4419": "Parchemin d'intelligence III",
+ "4421": "Parchemin de Protection III",
+ "4422": "Parchemin d'Endurance III",
+ "4424": "Parchemin d'Esprit III",
+ "4425": "Parchemin d'Agilité III",
+ "4426": "Parchemin de force III",
+ "4428": "Palpe d'araignée",
+ "4434": "Pantalon d'épouvantail",
+ "4438": "Brassards du pugiliste",
+ "4444": "Bouclier de la défense noire",
+ "4446": "Lame de venin noir",
+ "4447": "Cape de nuit",
+ "4448": "Carcasse de Naraxis",
+ "4449": "Croc de Naraxis",
+ "4454": "Serre de Vultros",
+ "4455": "Harnais en peau de raptor",
+ "4456": "Ceinture en peau de raptor",
+ "4457": "Aile de busard grillée",
+ "4459": "Fragile os de dragon",
+ "4460": "Palmure d'aile arrachée",
+ "4461": "Peau de raptor",
+ "4462": "Cape de pourrissement",
+ "4463": "Collier bosselé de raptor",
+ "4464": "Bottes de fracas",
+ "4465": "Gantelets Poing-d'os",
+ "4470": "Bois simple",
+ "4471": "Silex et amadou",
+ "4474": "Arc de Ravenwood",
+ "4476": "Robe du compagnon des bêtes",
+ "4477": "Targe néfaste",
+ "4478": "Jambières en écailles iridescentes",
+ "4479": "Charme ardent",
+ "4480": "Charme de tonnerre",
+ "4481": "Charme armorié",
+ "4496": "Petite sacoche marron",
+ "4497": "Sac lourd marron",
+ "4498": "Sacoche marron en cuir",
+ "4500": "Sac à dos de voyageur",
+ "4536": "Pomme rouge brillante",
+ "4537": "Banane de Tel'Abim",
+ "4538": "Pastèque claquevigne",
+ "4539": "Pomme dorette",
+ "4540": "Morceau de pain rassis",
+ "4541": "Pain sorti du four",
+ "4542": "Pain de maïs moelleux",
+ "4544": "Pain épicé de Mulgore",
+ "4552": "Fragment de pierre lisse",
+ "4553": "Morceau de pierre délabré",
+ "4554": "Pierre polie brillante",
+ "4555": "Epaisse queue écailleuse",
+ "4556": "Fragment de carapace moucheté",
+ "4557": "Glande de naphte",
+ "4558": "Tonneau vide",
+ "4560": "Cimeterre fin",
+ "4561": "Tomahawk de scalp",
+ "4562": "Hache mortelle",
+ "4563": "Gourdin de Billy",
+ "4564": "Gourdin clouté",
+ "4565": "Dague simple",
+ "4566": "Solide bâton de guerre",
+ "4567": "Epée mercenaire",
+ "4568": "Hache de grunt",
+ "4569": "Marteau fidèle",
+ "4570": "Maillet de bouleau",
+ "4571": "Couteau de guerre",
+ "4575": "Bâton d'homme-médecine",
+ "4576": "Arc léger",
+ "4577": "Fusil compact",
+ "4580": "Croc de Dents de sabre",
+ "4581": "Touffe de fourrure fine",
+ "4582": "Queue fournie soyeuse",
+ "4583": "Epaisse crinière",
+ "4584": "Grande patte trophée",
+ "4585": "Mandibule d'araignée visqueuse",
+ "4586": "Peau lisse de raptor",
+ "4587": "Plumes de raptor tribales",
+ "4588": "Crâne de raptor en parfait état",
+ "4589": "Longue plume élégante",
+ "4590": "Bec jaune incurvé",
+ "4591": "Oeil d'aigle",
+ "4592": "Lutjan à longue mâchoire",
+ "4593": "Poisson-chat moustachu",
+ "4594": "Morue rochécaille",
+ "4595": "Vin de Junglevine",
+ "4596": "Potion de soins mineure décolorée",
+ "4599": "Jambonneau traité",
+ "4600": "Grog à la cerise",
+ "4601": "Pain de banane doux",
+ "4602": "Citrouille lunaire",
+ "4603": "Jaune-queue tacheté cru",
+ "4604": "Tête de champignon sylvestre",
+ "4605": "Champignon à pois rouges",
+ "4606": "Morilles spongieuses",
+ "4607": "Délicieux humus des grottes",
+ "4608": "Truffe noire brute",
+ "4611": "Perle bleue",
+ "4623": "Potion de Bouclier de pierre inférieure",
+ "4624": "Recette : Potion de Bouclier de pierre inférieure",
+ "4625": "Fleur de feu",
+ "4639": "Varech enchanté",
+ "4655": "Chair de palourde géante",
+ "4656": "Petite citrouille",
+ "4658": "Cape de guerrier",
+ "4659": "Ceinturon de guerrier",
+ "4661": "Mantelet éclatant",
+ "4662": "Cape de compagnon",
+ "4663": "Ceinture de compagnon",
+ "4665": "Cape brûlée",
+ "4666": "Ceinture en cuir brûlé",
+ "4668": "Cape de bataille en anneaux",
+ "4669": "Ceinturon de bataille en anneaux",
+ "4671": "Cape ancestrale",
+ "4672": "Ceinture ancestrale",
+ "4674": "Cape tribale",
+ "4675": "Ceinture tribale",
+ "4676": "Gantelets squelettiques",
+ "4677": "Cape de vétéran",
+ "4678": "Ceinturon de vétéran",
+ "4680": "Cape des eaux stagnantes",
+ "4681": "Ceinturon des eaux stagnantes",
+ "4683": "Cape de lieur de sort",
+ "4684": "Ceinture de lieur de sort",
+ "4686": "Cape barbare en tissu",
+ "4687": "Ceinture barbare en tissu",
+ "4689": "Cape de chasse",
+ "4690": "Ceinture de chasse",
+ "4692": "Cape de cérémonie",
+ "4693": "Ceinture de cérémonie en cuir",
+ "4694": "Espauliers brunis",
+ "4695": "Cape brunie",
+ "4696": "Chope de Tidesippe de Lapidis",
+ "4697": "Ceinturon bruni",
+ "4698": "Mantelet de prophète",
+ "4699": "Ceinture de prophète",
+ "4700": "Spallières en cuir gravé",
+ "4701": "Cape gravée",
+ "4705": "Epauliers en écailles brillantes",
+ "4706": "Cape en écailles brillantes",
+ "4707": "Ceinturon en écailles brillantes",
+ "4708": "Ceinture éclatante",
+ "4709": "Mantelet sylvestre en cuir",
+ "4710": "Cape forestière",
+ "4711": "Cape rougeoyante",
+ "4712": "Ceinturon en mailles rougeoyantes",
+ "4713": "Cape brochée d'argent",
+ "4714": "Echarpe brochée d'argent",
+ "4715": "Cape blasonnée",
+ "4716": "Cape de combat",
+ "4717": "Ceinture de guerre en mailles",
+ "4718": "Mantelet nocturne",
+ "4719": "Cape nocturne",
+ "4720": "Echarpe nocturne",
+ "4721": "Mantelet à insigne",
+ "4722": "Cape à insigne",
+ "4724": "Casque d'Humbert",
+ "4725": "Espauliers de général de brigade",
+ "4726": "Cape de général de brigade",
+ "4727": "Ceinturon de général de brigade",
+ "4729": "Mantelet de l'aurore",
+ "4731": "Epaulettes glyphées",
+ "4732": "Cape glyphée",
+ "4733": "Espauliers forgenoire",
+ "4734": "Mantelet de Longuebrume",
+ "4735": "Cape de Longuebrume",
+ "4736": "Echarpe de Longuebrume",
+ "4737": "Spallières impériales en cuir",
+ "4738": "Ceinture impériale en cuir",
+ "4757": "Coquilles d'oeuf brisées",
+ "4765": "Epée large en émail",
+ "4766": "Lame farouche",
+ "4775": "Bec craquelé",
+ "4776": "Plume ébouriffée",
+ "4777": "Maillet en bois de fer",
+ "4778": "Lourde masse à pointes",
+ "4780": "Fragment de corne de kodo",
+ "4781": "Gilet des murmures",
+ "4782": "Robe du solstice",
+ "4784": "Pierre morte",
+ "4786": "Ceinture de grand sage",
+ "4787": "Poix ardente",
+ "4788": "Bottes agiles",
+ "4789": "Bottes d'écurie",
+ "4790": "Cape d'Inferno",
+ "4791": "Eau enchantée",
+ "4792": "Cape spirituelle",
+ "4793": "Cape sylvestre",
+ "4794": "Brassards du loup",
+ "4795": "Brassards de l'ours",
+ "4796": "Brassards de la chouette",
+ "4797": "Cape flamboyante",
+ "4798": "Cape runique lourde",
+ "4799": "Cape antique",
+ "4800": "Pantalon en mailles de la puissance",
+ "4810": "Ailettes du rocher",
+ "4813": "Petit collier en cuir",
+ "4814": "Croc décoloré",
+ "4816": "Jambières de légionnaire",
+ "4817": "Claymore sacrée",
+ "4818": "Epée du bourreau",
+ "4820": "Targe de gardien",
+ "4821": "Targe de l'ours",
+ "4822": "Disque de la chouette",
+ "4824": "Hache de confusion",
+ "4825": "Hache calleuse",
+ "4826": "Hache de maraudeur",
+ "4827": "Ceinture de sorcier",
+ "4828": "Ceinture du vent nocturne",
+ "4829": "Ceinture du rêveur",
+ "4830": "Jambières du sabre",
+ "4831": "Pantalon de traque",
+ "4832": "Sarong mystique",
+ "4833": "Epaulières glorieuses",
+ "4836": "Orbe ignifugé",
+ "4837": "Force de la volonté",
+ "4838": "Orbe de puissance",
+ "4852": "Bombe éclairante",
+ "4860": "Ecaille de furie scintillante",
+ "4865": "Peau détruite",
+ "4873": "Bigorneaux secs durcis",
+ "4874": "Arêtes propres",
+ "4877": "Tête de flèche en pierre",
+ "4878": "Arc brisé taché de sang",
+ "4949": "Fendoir orc",
+ "4960": "Bille d'éclair",
+ "4998": "Anneau de sang",
+ "4999": "Volonté d'Azora",
+ "5001": "Anneau du coeur",
+ "5002": "Talisman vert luminescent",
+ "5003": "Médaillon de l'étoile de cristal",
+ "5007": "Bandeau d'épines",
+ "5009": "Anneau d'influence mentale",
+ "5011": "Anneau de Welken",
+ "5020": "Clé du butin des Kolkar",
+ "5028": "Sceptre du seigneur Sakrasis",
+ "5029": "Talisman du seigneur naga",
+ "5042": "Papier d'emballage à ruban rouge",
+ "5048": "Papier d'emballage à ruban bleu",
+ "5051": "Rat fouisseur",
+ "5052": "Rat fouisseur inconscient",
+ "5057": "Pastèque mûre",
+ "5066": "Plante des crevasses",
+ "5069": "Baguette de feu",
+ "5071": "Baguette de l'ombre",
+ "5075": "Joyau de sang",
+ "5079": "Oeil de basilic Oeil-de-glace",
+ "5081": "Sac en peau de kodo",
+ "5082": "Cuir fin de kodo",
+ "5083": "Patron : Sac en peau de kodo",
+ "5095": "Thon arc-en-ciel",
+ "5107": "Chemise de matelot",
+ "5108": "Cuir sombrefer",
+ "5109": "Haillons brisepierre",
+ "5110": "Robe de sorcier de Dalaran",
+ "5111": "Cape de Rathorian",
+ "5112": "Lame rituelle",
+ "5113": "Marque du Syndicat",
+ "5114": "Griffe abîmée",
+ "5115": "Os brisé",
+ "5116": "Longue plume de queue",
+ "5117": "Plume vibrante",
+ "5118": "Grande dent plate",
+ "5119": "Fin cheveu flottant",
+ "5120": "Long poil de queue",
+ "5121": "Ecaille de kodo sale",
+ "5122": "Epais poil de kodo",
+ "5123": "Tête de flèche en acier",
+ "5124": "Petite dent de raptor",
+ "5125": "Ecaille chargée",
+ "5128": "Peau de lézard dépouillée",
+ "5133": "Gésier suintant",
+ "5134": "Petite patte en fourrure",
+ "5135": "Fine griffe noire",
+ "5136": "Oreille de fourrure déchirée",
+ "5137": "Globe oculaire brillant",
+ "5140": "Poudre éclipsante",
+ "5165": "Plume solécaille",
+ "5173": "Herbe mortelle",
+ "5180": "Collier d'harmonie",
+ "5182": "Lame des frissons",
+ "5205": "Racine éclose",
+ "5206": "Racines d'agression",
+ "5207": "Baguette opaque",
+ "5211": "Baguette de crépuscule",
+ "5212": "Baguette flamboyante",
+ "5213": "Baguette de brûlure",
+ "5214": "Baguette d'Eventide"
 }
